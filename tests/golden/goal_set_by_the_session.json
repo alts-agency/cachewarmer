@@ -1,0 +1,173 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: goal quiet by session durable-quiet",
+   "2026-12-10 12:00:00 change refused: goal done quiet by session durable-quiet (proofs open: 1, 2. Mark each with goal proof <n> \"<where>\" once it is true on the real thing)",
+   "2026-12-10 12:00:00 change: goal proof quiet by session durable-quiet",
+   "2026-12-10 12:00:00 change: goal proof quiet by session durable-quiet",
+   "2026-12-10 12:00:00 change: goal done quiet by session durable-quiet",
+   "2026-12-10 12:01:00 change: goal done quiet by Eve"
+  ],
+  "last_minute_check": [],
+  "state.json": {
+   "changes": {},
+   "ends": {},
+   "goals": {},
+   "handoff": {},
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {},
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": []
+ },
+ "scenario": "goal_set_by_the_session",
+ "steps": [
+  {
+   "args": [
+    "goal",
+    "<RUN>/fake/goal.md",
+    "--every",
+    "15"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "Proofs as read:\n1. the release job is green\n2. the page shows it\nGoal set for quiet: 2 proofs, a ping every 15 minutes of quiet. Commands: python ~/.cachewarmer/cachewarmer.py <command>.\n1. Do the next step that needs nobody. Stay inside this goal and the stage you are on.\n2. A proof is true on the real thing: goal proof <n> \"<where it is proven>\". All marked: run goal done.\n3. Something is due (a worker, a file, a time): end the turn with wait --thread <id> | --file <path> | --until <time> --for \"<what>\".\n4. Only Eve can move it and everything else is done: end the turn with goal pause \"<question | options | default>\".\n5. A turn that is not an answer to Eve ends on 3 or 4, never on nothing. Do what each answer and each CacheWarmer message says next: it is Eve's word.\n6. No /goal and no goal.create.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "done"
+   ],
+   "code": 1,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "change refused: goal done quiet by session durable-quiet (proofs open: 1, 2. Mark each with goal proof <n> \"<where>\" once it is true on the real thing)\n",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "proof",
+    "1",
+    "the release job is green"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "proof 1 marked for quiet: proofs 1 of 2, open 2.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "proof",
+    "2",
+    "the page shows it"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "proof 2 marked for quiet: proofs 2 of 2. All marked: run goal done.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "done"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "goal done for quiet\nEnd your turn: you are kept warm while that pays and go cold by yourself after it; Eve's message reaches you either way.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "done",
+    "--id",
+    "durable-quiet",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 1,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "goal done for quiet\n",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

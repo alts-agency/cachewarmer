@@ -1,0 +1,1241 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 pinged 0; skipped recent 1",
+   "2026-12-10 12:56:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 13:52:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 14:48:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 15:44:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 16:40:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 17:36:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 18:32:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 19:28:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 20:24:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 21:20:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 22:16:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 23:12:00 pinged 1 (quiet); skipped none",
+   "2026-12-11 00:08:00 pinged 1 (quiet); skipped none",
+   "2026-12-11 00:09:00 pinged 0; skipped recent 1",
+   "2026-12-11 00:09:00 daily 2026-12-10: pings 12, their cache cost $4.80; warming saved $0.00",
+   "2026-12-11 01:04:00 pinged 1 (quiet); skipped none",
+   "2026-12-11 02:00:00 pinged 1 (quiet); skipped none",
+   "2026-12-11 02:56:00 pinged 1 (quiet); skipped none",
+   "2026-12-11 03:52:00 pinged 1 (quiet); skipped none",
+   "2026-12-11 04:48:00 pinged 1 (quiet); skipped none",
+   "2026-12-11 12:17:00 pinged 0; skipped over limit 1",
+   "2026-12-12 00:25:00 pinged 0; skipped over limit 1",
+   "2026-12-12 00:25:00 daily 2026-12-11: pings 6, their cache cost $2.40; warming saved -$7.20",
+   "2026-12-12 12:33:00 pinged 0; skipped over limit 1"
+  ],
+  "daily.json": {
+   "reported": "2026-12-12",
+   "sessions": {
+    "durable-quiet": {
+     "file": "<RUN>\\fake\\quiet.jsonl",
+     "pings": [
+      "2026-12-10T12:56:00+08:00",
+      "2026-12-10T13:52:00+08:00",
+      "2026-12-10T14:48:00+08:00",
+      "2026-12-10T15:44:00+08:00",
+      "2026-12-10T16:40:00+08:00",
+      "2026-12-10T17:36:00+08:00",
+      "2026-12-10T18:32:00+08:00",
+      "2026-12-10T19:28:00+08:00",
+      "2026-12-10T20:24:00+08:00",
+      "2026-12-10T21:20:00+08:00",
+      "2026-12-10T22:16:00+08:00",
+      "2026-12-10T23:12:00+08:00",
+      "2026-12-11T00:08:00+08:00",
+      "2026-12-11T01:04:00+08:00",
+      "2026-12-11T02:00:00+08:00",
+      "2026-12-11T02:56:00+08:00",
+      "2026-12-11T03:52:00+08:00",
+      "2026-12-11T04:48:00+08:00"
+     ]
+    }
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T12:00:00+08:00\", \"kind\": \"work\", \"context\": 391002, \"read\": 390000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T12:00:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T12:00:00+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T12:56:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T12:56:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T12:56:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T13:52:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T13:52:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T13:52:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T14:48:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T14:48:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T14:48:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T15:44:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T15:44:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T15:44:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T16:40:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T16:40:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T16:40:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T17:36:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T17:36:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T17:36:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T18:32:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T18:32:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T18:32:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T19:28:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T19:28:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T19:28:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T20:24:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T20:24:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T20:24:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T21:20:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T21:20:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T21:20:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T22:16:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T22:16:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T22:16:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T23:12:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-10T23:12:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T23:12:06+08:00\"}"
+  ],
+  "daily/2026-12-11.json": {
+   "date": "2026-12-11",
+   "leads": [
+    {
+     "context": {
+      "end": 390502,
+      "growth_per_step": 0,
+      "max": 390502,
+      "start": 390502
+     },
+     "ended": null,
+     "handoff": null,
+     "handoffs": [],
+     "id": "durable-quiet",
+     "name": "quiet",
+     "project": "proj",
+     "saved": -7.2,
+     "stretches": [],
+     "today": {
+      "pings": 6,
+      "rebuilds": 0,
+      "steps": 6,
+      "tokens": {
+       "out": 600,
+       "read": 2340000,
+       "written_1h": 3000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 2.4,
+       "rebuild": 0.0,
+       "total": 2.4,
+       "wait": 0.0,
+       "work": 0.0
+      },
+      "wait_steps": 0,
+      "work_steps": 0
+     }
+    }
+   ],
+   "machine": "<HOST>",
+   "projects": {
+    "proj": {
+     "pings": 6,
+     "rebuilds": 0,
+     "steps": 6,
+     "tokens": {
+      "out": 600,
+      "read": 2340000,
+      "written_1h": 3000,
+      "written_5m": 0
+     },
+     "usd_equiv": {
+      "ping": 2.4,
+      "rebuild": 0.0,
+      "total": 2.4,
+      "wait": 0.0,
+      "work": 0.0
+     },
+     "wait_steps": 0,
+     "work_steps": 0
+    }
+   },
+   "total": {
+    "pings": 6,
+    "rebuilds": 0,
+    "saved": -7.2,
+    "steps": 6,
+    "tokens": {
+     "out": 600,
+     "read": 2340000,
+     "written_1h": 3000,
+     "written_5m": 0
+    },
+    "usd_equiv": {
+     "ping": 2.4,
+     "rebuild": 0.0,
+     "total": 2.4,
+     "wait": 0.0,
+     "work": 0.0
+    },
+    "wait_steps": 0,
+    "work_steps": 0
+   }
+  },
+  "daily/2026-12-11.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T00:08:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-11T00:08:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T00:08:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T01:04:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-11T01:04:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T01:04:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T02:00:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-11T02:00:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T02:00:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T02:56:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-11T02:56:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T02:56:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T03:52:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-11T03:52:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T03:52:06+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T04:48:12+08:00\", \"kind\": \"ping\", \"context\": 390502, \"read\": 390000, \"written\": 500, \"out\": 100, \"usd\": 0.4, \"cache\": \"1h\", \"turn\": \"2026-12-11T04:48:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T04:48:06+08:00\", \"unwarmed\": \"over limit\"}"
+  ],
+  "last_check": [],
+  "last_minute_check": [],
+  "pings.json": {
+   "durable-quiet": {
+    "at": "2026-12-11T04:48:00+08:00",
+    "every": 56.0,
+    "since": "2026-12-10T12:00:00+08:00"
+   }
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-12T12:33:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 390502,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-quiet",
+     "idle_min": 2913,
+     "name": "quiet",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 0,
+      "tokens": {
+       "out": 0,
+       "read": 0,
+       "written_1h": 0,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.0,
+       "wait": 0.0,
+       "work": 0.0
+      },
+      "wait_steps": 0,
+      "work_steps": 0
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-quiet": {
+    "asked_at": "2026-12-11T04:48:06+08:00",
+    "cache": "1h",
+    "file": "<RUN>\\fake\\quiet.jsonl",
+    "first": "2026-12-10T12:00:00+08:00",
+    "head": "2c8b8ef90657fa5cc18117881b88c97e2c8a1b71",
+    "name": "quiet",
+    "offset": 13293,
+    "opened": "ping",
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-12T12:33:00+08:00",
+    "start": {
+     "context_after": 391002,
+     "done": false,
+     "read_tokens": 390000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "tools_off_two_days",
+ "steps": [
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 56,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:56pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 112,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 1:52pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 168,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 2:48pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 224,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 3:44pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 280,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 4:40pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 336,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 5:36pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 392,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 6:32pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 448,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 7:28pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 504,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 8:24pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 560,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 9:20pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 616,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 10:16pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 672,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 11:12pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 728,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:08am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 729,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 784,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 1:04am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 840,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 2:00am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 896,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 2:56am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 952,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 3:52am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1008,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 4:48am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1064,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1120,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1176,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1232,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1288,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1344,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1400,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1456,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1457,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1512,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1568,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1624,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1680,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1736,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1792,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1848,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1904,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1960,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2016,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2072,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2128,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2184,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 2185,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2240,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2296,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2352,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2408,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2464,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2520,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2576,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2632,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2688,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2744,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2800,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2856,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2912,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 2913,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "list",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 2937,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\"lead_tools\": false, \"paused_until\": null, \"unchecked_min\": 24, \"cache_long\": true, \"context_sizes\": null, \"saved\": {\"date\": \"2026-12-11\", \"machine\": \"<HOST>\", \"usd\": -7.2}, \"sessions\": [{\"sessionId\": \"durable-quiet\", \"name\": \"quiet\", \"project\": \"proj\", \"idle_min\": 2937, \"busy_min\": null, \"warm\": true, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": null, \"registered\": false, \"changed\": null, \"next_ping\": null, \"reason\": \"over limit\", \"state\": \"idle\", \"stuck\": false, \"clients\": null, \"context\": 390502, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}]}\n",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

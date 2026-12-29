@@ -1,0 +1,451 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: register off quiet by session durable-quiet",
+   "2026-12-10 12:00:00 change: register off other by Eve",
+   "2026-12-10 12:01:00 pinged 1 (third); skipped off 2"
+  ],
+  "daily.json": {
+   "reported": "2026-12-10",
+   "sessions": {
+    "durable-third": {
+     "file": "<RUN>\\fake\\third.jsonl",
+     "pings": [
+      "2026-12-10T12:01:00+08:00"
+     ]
+    }
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T11:21:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:21:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:21:00+08:00\", \"unwarmed\": \"off\", \"held\": \"off\"}",
+   "{\"id\": \"durable-other\", \"at\": \"2026-12-10T11:15:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:15:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:15:00+08:00\", \"unwarmed\": \"off\", \"held\": \"off\"}",
+   "{\"id\": \"durable-third\", \"at\": \"2026-12-10T11:10:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:10:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:10:00+08:00\"}"
+  ],
+  "last_check": [],
+  "pings.json": {
+   "durable-third": {
+    "at": "2026-12-10T12:01:00+08:00",
+    "since": "2026-12-10T11:10:00+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {
+    "durable-other": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "by": "Eve",
+     "what": "register off"
+    },
+    "durable-quiet": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "by": "session durable-quiet",
+     "what": "register off"
+    }
+   },
+   "ends": {},
+   "goals": {},
+   "handoff": {},
+   "off": [
+    "durable-other",
+    "durable-quiet"
+   ],
+   "off_by_rule": [
+    "durable-quiet"
+   ],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {
+    "durable-other": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "on": false
+    }
+   },
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {
+    "durable-other": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "cache": null,
+     "purpose": "a lead",
+     "when_idle": "off"
+    },
+    "durable-quiet": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "cache": null,
+     "purpose": "lead",
+     "when_idle": "warm"
+    },
+    "durable-third": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "cache": "1h",
+     "purpose": "lead",
+     "when_idle": "park"
+    }
+   },
+   "seen": {
+    "durable-other": "2026-12-10T12:01:00+08:00",
+    "durable-quiet": "2026-12-10T12:01:00+08:00",
+    "durable-third": "2026-12-10T12:01:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-10T12:01:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-quiet",
+     "idle_min": 40,
+     "name": "quiet",
+     "project": "proj",
+     "purpose": "lead",
+     "start_tokens": null,
+     "state": "off",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:21:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:21:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-other",
+     "idle_min": 46,
+     "name": "other",
+     "project": "proj",
+     "purpose": "a lead",
+     "start_tokens": null,
+     "state": "off",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:15:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:15:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-third",
+     "idle_min": 51,
+     "name": "third",
+     "project": "proj",
+     "purpose": "lead",
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:10:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:10:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-other": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\other.jsonl",
+    "first": "2026-12-10T11:15:00+08:00",
+    "head": "376c92017796c68bfb92a593831793484da36b8d",
+    "name": "other",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:01:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-quiet": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\quiet.jsonl",
+    "first": "2026-12-10T11:21:00+08:00",
+    "head": "f9a8c447654ebdbe56db196e87b8fb651c48645c",
+    "name": "quiet",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:01:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-third": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\third.jsonl",
+    "first": "2026-12-10T11:10:00+08:00",
+    "head": "0f1a2b755c99cf1261a31ad23759be6aab640384",
+    "name": "third",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:01:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "register_each_way",
+ "steps": [
+  {
+   "args": [
+    "register",
+    "--purpose",
+    "lead",
+    "--when-idle",
+    "warm"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "registered quiet\nThis session is switched off: it gets no ping, for a goal neither, and is not woken by a wait. To be kept warm, register again with --why \"<reason>\".\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "register",
+    "--purpose",
+    "a\nlead",
+    "--when-idle",
+    "off",
+    "--id",
+    "durable-other",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "registered other\nother is switched off: it gets no ping, for a goal neither, and is not woken by a wait. Only Eve switches it on.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "register",
+    "--purpose",
+    "lead",
+    "--when-idle",
+    "park",
+    "--cache",
+    "1h"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-third",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "CacheWarmer: no park needed. End your turn: you are kept warm while that pays and go cold by yourself after it; Eve's message reaches you either way.\nregistered third\nA lead's commands (run by the session itself as python ~/.cachewarmer/cachewarmer.py <command>; each answers with what to do next):\n  register --purpose \"<what for>\"     once, at the start\n  goal <file> --every 30              set a goal: the file needs numbered proofs\n  goal proof <n> \"<where>\"            one proof is true on the real thing\n  goal pause \"<question|options|default>\"   only Eve can move it: goal pings stop; end your turn\n  goal done                           every proof marked: the goal ends\n  wait --thread|--file|--until ... --for \"<what>\"   end a turn until it happens; you are woken\n  compact begin                       your context has grown: after your audit; it answers with the one call to make\n  handoff begin                       only when Eve asks for a new session\n  handover <old id> <new id>          goal, proofs, pause and wait go to the fresh session\n  No goal and nothing left: end your turn. You are kept warm while that pays and go cold by yourself after it.\nRead only: list --json, daily, doctor.   Eve's switches, refused for agents: set, pause, resume, goal pace.\n  `--by Eve` only with his own typed words: --words \"<his newest message in this session whole, or 12 or more characters of one he typed>\".\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "list",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\"paused_until\": null, \"unchecked_min\": null, \"cache_long\": true, \"context_sizes\": [380000, 450000], \"saved\": null, \"sessions\": [{\"sessionId\": \"durable-quiet\", \"name\": \"quiet\", \"project\": \"proj\", \"idle_min\": 39, \"busy_min\": null, \"warm\": false, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": \"lead\", \"registered\": true, \"changed\": {\"what\": \"register off\", \"by\": \"session durable-quiet\", \"at\": \"2026-12-10T12:00:00+08:00\"}, \"off_by_rule\": true, \"next_ping\": null, \"reason\": \"off\", \"state\": \"off\", \"stuck\": false, \"clients\": null, \"context\": 301002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}, {\"sessionId\": \"durable-other\", \"name\": \"other\", \"project\": \"proj\", \"idle_min\": 45, \"busy_min\": null, \"warm\": false, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": \"a lead\", \"registered\": true, \"changed\": {\"what\": \"register off\", \"by\": \"Eve\", \"at\": \"2026-12-10T12:00:00+08:00\"}, \"next_ping\": null, \"reason\": \"off\", \"state\": \"off\", \"stuck\": false, \"clients\": null, \"context\": 301002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}, {\"sessionId\": \"durable-third\", \"name\": \"third\", \"project\": \"proj\", \"idle_min\": 50, \"busy_min\": null, \"warm\": true, \"cache\": \"1h\", \"cache_from\": \"declared\", \"purpose\": \"lead\", \"registered\": true, \"changed\": null, \"next_ping\": null, \"reason\": \"cold\", \"state\": \"idle\", \"stuck\": false, \"clients\": null, \"context\": 301002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}]}\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-third",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:01pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

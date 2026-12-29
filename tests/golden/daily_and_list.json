@@ -1,0 +1,287 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 pinged 1 (quiet); skipped busy 1"
+  ],
+  "daily.json": {
+   "reported": "2026-12-10",
+   "sessions": {
+    "durable-quiet": {
+     "file": "<RUN>\\fake\\quiet.jsonl",
+     "pings": [
+      "2026-12-10T12:00:00+08:00"
+     ]
+    }
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T11:21:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:21:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:21:00+08:00\"}",
+   "{\"id\": \"durable-busy\", \"at\": \"2026-12-10T11:10:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:10:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:10:00+08:00\", \"unwarmed\": \"busy\"}"
+  ],
+  "last_check": [],
+  "pings.json": {
+   "durable-quiet": {
+    "at": "2026-12-10T12:00:00+08:00",
+    "since": "2026-12-10T11:21:00+08:00"
+   }
+  },
+  "state.json": {
+   "settings": {
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "lead_tools": true,
+    "owner": "Eve",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ]
+   }
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-10T12:00:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-quiet",
+     "idle_min": 39,
+     "name": "quiet",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:21:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:21:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-busy",
+     "idle_min": 50,
+     "name": "busy",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "working",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:10:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:10:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-busy": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\busy.jsonl",
+    "first": "2026-12-10T11:10:00+08:00",
+    "head": "0f1a2b755c99cf1261a31ad23759be6aab640384",
+    "name": "busy",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:00:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-quiet": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\quiet.jsonl",
+    "first": "2026-12-10T11:21:00+08:00",
+    "head": "f9a8c447654ebdbe56db196e87b8fb651c48645c",
+    "name": "quiet",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:00:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "daily_and_list",
+ "steps": [
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:00pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "daily",
+    "--date",
+    "2026-12-10"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "2026-12-10  <HOST>  (dollars: what the replies would cost on the API)\npartial: measured from 2026-12-10; of that day and before, only what the logs read since then hold\nlead                        project            steps    work    wait    ping rebuild   $ total    $ work    $ wait    $ ping $ rebuild   $ saved   ctx max  handoffs\nbusy                        proj                   1       1       0       0       0      0.50      0.50      0.00      0.00      0.00      0.00    301002          \nquiet                       proj                   1       1       0       0       0      0.50      0.50      0.00      0.00      0.00      0.00    301002          \ntotal                                              2       2       0       0       0      1.00      1.00      0.00      0.00      0.00      0.00                    \n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "daily",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\n \"machine\": \"<HOST>\",\n \"date\": \"2026-12-10\",\n \"leads\": [\n  {\n   \"id\": \"durable-busy\",\n   \"name\": \"busy\",\n   \"project\": \"proj\",\n   \"today\": {\n    \"steps\": 1,\n    \"work_steps\": 1,\n    \"wait_steps\": 0,\n    \"pings\": 0,\n    \"rebuilds\": 0,\n    \"tokens\": {\n     \"read\": 300000,\n     \"written_5m\": 0,\n     \"written_1h\": 1000,\n     \"out\": 100\n    },\n    \"usd_equiv\": {\n     \"total\": 0.5,\n     \"work\": 0.5,\n     \"wait\": 0.0,\n     \"rebuild\": 0.0,\n     \"ping\": 0.0\n    }\n   },\n   \"context\": {\n    \"start\": 301002,\n    \"end\": 301002,\n    \"max\": 301002,\n    \"growth_per_step\": 0\n   },\n   \"stretches\": [\n    {\n     \"from\": \"2026-12-10T11:10:00+08:00\",\n     \"to\": \"2026-12-10T11:10:00+08:00\",\n     \"steps\": 1,\n     \"context\": {\n      \"start\": 301002,\n      \"end\": 301002,\n      \"max\": 301002,\n      \"growth_per_step\": 0\n     }\n    }\n   ],\n   \"ended\": null,\n   \"handoffs\": [],\n   \"handoff\": null,\n   \"saved\": 0.0\n  },\n  {\n   \"id\": \"durable-quiet\",\n   \"name\": \"quiet\",\n   \"project\": \"proj\",\n   \"today\": {\n    \"steps\": 1,\n    \"work_steps\": 1,\n    \"wait_steps\": 0,\n    \"pings\": 0,\n    \"rebuilds\": 0,\n    \"tokens\": {\n     \"read\": 300000,\n     \"written_5m\": 0,\n     \"written_1h\": 1000,\n     \"out\": 100\n    },\n    \"usd_equiv\": {\n     \"total\": 0.5,\n     \"work\": 0.5,\n     \"wait\": 0.0,\n     \"rebuild\": 0.0,\n     \"ping\": 0.0\n    }\n   },\n   \"context\": {\n    \"start\": 301002,\n    \"end\": 301002,\n    \"max\": 301002,\n    \"growth_per_step\": 0\n   },\n   \"stretches\": [\n    {\n     \"from\": \"2026-12-10T11:21:00+08:00\",\n     \"to\": \"2026-12-10T11:21:00+08:00\",\n     \"steps\": 1,\n     \"context\": {\n      \"start\": 301002,\n      \"end\": 301002,\n      \"max\": 301002,\n      \"growth_per_step\": 0\n     }\n    }\n   ],\n   \"ended\": null,\n   \"handoffs\": [],\n   \"handoff\": null,\n   \"saved\": 0.0\n  }\n ],\n \"total\": {\n  \"steps\": 2,\n  \"work_steps\": 2,\n  \"wait_steps\": 0,\n  \"pings\": 0,\n  \"rebuilds\": 0,\n  \"tokens\": {\n   \"read\": 600000,\n   \"written_5m\": 0,\n   \"written_1h\": 2000,\n   \"out\": 200\n  },\n  \"usd_equiv\": {\n   \"total\": 1.0,\n   \"work\": 1.0,\n   \"wait\": 0.0,\n   \"rebuild\": 0.0,\n   \"ping\": 0.0\n  },\n  \"saved\": 0.0\n },\n \"projects\": {\n  \"proj\": {\n   \"steps\": 2,\n   \"work_steps\": 2,\n   \"wait_steps\": 0,\n   \"pings\": 0,\n   \"rebuilds\": 0,\n   \"tokens\": {\n    \"read\": 600000,\n    \"written_5m\": 0,\n    \"written_1h\": 2000,\n    \"out\": 200\n   },\n   \"usd_equiv\": {\n    \"total\": 1.0,\n    \"work\": 1.0,\n    \"wait\": 0.0,\n    \"rebuild\": 0.0,\n    \"ping\": 0.0\n   }\n  }\n }\n}\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "list",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\"paused_until\": null, \"unchecked_min\": 0, \"cache_long\": true, \"context_sizes\": [380000, 450000], \"saved\": null, \"sessions\": [{\"sessionId\": \"durable-quiet\", \"name\": \"quiet\", \"project\": \"proj\", \"idle_min\": 39, \"busy_min\": null, \"warm\": true, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": null, \"registered\": false, \"changed\": null, \"next_ping\": \"2026-12-10T12:15:00+08:00\", \"reason\": null, \"state\": \"idle\", \"stuck\": false, \"clients\": null, \"context\": 301002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}, {\"sessionId\": \"durable-busy\", \"name\": \"busy\", \"project\": \"proj\", \"idle_min\": 50, \"busy_min\": null, \"warm\": true, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": null, \"registered\": false, \"changed\": null, \"next_ping\": null, \"reason\": \"busy\", \"state\": \"working\", \"stuck\": false, \"clients\": null, \"context\": 301002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}]}\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "daily",
+    "--date",
+    "2026-12-09",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\n \"machine\": \"<HOST>\",\n \"date\": \"2026-12-09\",\n \"leads\": [],\n \"total\": {\n  \"steps\": 0,\n  \"work_steps\": 0,\n  \"wait_steps\": 0,\n  \"pings\": 0,\n  \"rebuilds\": 0,\n  \"tokens\": {\n   \"read\": 0,\n   \"written_5m\": 0,\n   \"written_1h\": 0,\n   \"out\": 0\n  },\n  \"usd_equiv\": {\n   \"total\": 0.0,\n   \"work\": 0.0,\n   \"wait\": 0.0,\n   \"rebuild\": 0.0,\n   \"ping\": 0.0\n  },\n  \"saved\": 0.0\n },\n \"projects\": {}\n}\n",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

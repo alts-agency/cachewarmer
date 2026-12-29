@@ -1,0 +1,359 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: goal pace off quiet by Eve",
+   "2026-12-10 12:00:00 pinged 0; goal pinged 1 (other); skipped cold 1",
+   "2026-12-10 12:40:00 pinged 0; goal pinged 1 (other); skipped cold 1",
+   "2026-12-10 13:20:00 pinged 0; goal pinged 1 (other); skipped cold 1"
+  ],
+  "daily.json": {
+   "reported": "2026-12-10",
+   "sessions": {
+    "durable-other": {
+     "file": "<RUN>\\fake\\other.jsonl",
+     "goals": [
+      "2026-12-10T12:00:00+08:00",
+      "2026-12-10T12:40:00+08:00",
+      "2026-12-10T13:20:00+08:00"
+     ],
+     "pings": []
+    }
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T10:50:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T10:50:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T10:50:00+08:00\"}",
+   "{\"id\": \"durable-other\", \"at\": \"2026-12-10T10:50:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T10:50:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T10:50:00+08:00\"}"
+  ],
+  "last_check": [],
+  "pings.json": {
+   "durable-other": {
+    "at": "2026-12-10T13:20:00+08:00",
+    "goal": "2026-12-10T13:20:00+08:00",
+    "since": "2026-12-10T10:50:00+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {},
+   "ends": {},
+   "goals": {
+    "durable-other": {
+     "every": 15,
+     "file": "<RUN>/fake/goal.md",
+     "last_ping_at": "2026-12-10T13:20:00+08:00",
+     "seen": "2026-12-10T10:50:00+08:00",
+     "since": "2026-12-10T07:00:00+08:00"
+    },
+    "durable-quiet": {
+     "every": null,
+     "file": "<RUN>/fake/goal.md",
+     "seen": "2026-12-10T10:50:00+08:00",
+     "since": "2026-12-10T07:00:00+08:00"
+    }
+   },
+   "handoff": {},
+   "off": [],
+   "owner_pace": {
+    "durable-quiet": null
+   },
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {
+    "durable-other": "2026-12-10T12:00:00+08:00",
+    "durable-quiet": "2026-12-10T12:00:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-10T13:20:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": {
+      "every": null,
+      "file": "<RUN>/fake/goal.md",
+      "last_ping_at": null,
+      "last_reply": null,
+      "since": "2026-12-10T07:00:00+08:00"
+     },
+     "handoff": null,
+     "id": "durable-quiet",
+     "idle_min": 150,
+     "name": "quiet",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T10:50:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T10:50:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": {
+      "every": 15,
+      "file": "<RUN>/fake/goal.md",
+      "last_ping_at": "2026-12-10T13:20:00+08:00",
+      "last_reply": null,
+      "since": "2026-12-10T07:00:00+08:00"
+     },
+     "handoff": null,
+     "id": "durable-other",
+     "idle_min": 150,
+     "name": "other",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T10:50:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T10:50:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-other": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\other.jsonl",
+    "first": "2026-12-10T10:50:00+08:00",
+    "head": "b58ceb9cfc65ef9eb38deddcb109132d31eebe9b",
+    "name": "other",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T13:20:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-quiet": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\quiet.jsonl",
+    "first": "2026-12-10T10:50:00+08:00",
+    "head": "b58ceb9cfc65ef9eb38deddcb109132d31eebe9b",
+    "name": "quiet",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T13:20:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "pace_off_and_cold_cache_lines",
+ "steps": [
+  {
+   "args": [
+    "goal",
+    "pace",
+    "off",
+    "--id",
+    "durable-quiet",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "goal pace off for quiet\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-other",
+     "CacheWarmer goal ping 12:00pm: continue the goal in <RUN>/fake/goal.md. Go on with the next step that needs nobody. None left: wait (something is due) or goal pause (only Eve can move it)."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 40,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-other",
+     "CacheWarmer goal ping 12:40pm: continue the goal in <RUN>/fake/goal.md. Go on with the next step that needs nobody. None left: wait (something is due) or goal pause (only Eve can move it)."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 80,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-other",
+     "CacheWarmer goal ping 1:20pm: continue the goal in <RUN>/fake/goal.md. Go on with the next step that needs nobody. None left: wait (something is due) or goal pause (only Eve can move it)."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

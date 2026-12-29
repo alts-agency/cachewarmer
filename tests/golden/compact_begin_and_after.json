@@ -1,0 +1,316 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: register warm quiet by session durable-quiet",
+   "2026-12-10 12:00:00 change: goal quiet by session durable-quiet",
+   "2026-12-10 12:00:00 change: wait quiet by session durable-quiet",
+   "2026-12-10 12:00:00 change: compact begin quiet by session durable-quiet",
+   "2026-12-10 12:00:00 change: compact begin idle by session durable-idle",
+   "2026-12-10 12:08:00 handoff: quiet told (compacted_at)",
+   "2026-12-10 12:59:00 pinged 1 (quiet); skipped cold 1",
+   "2026-12-10 13:00:00 handoff: idle compact begun, not done",
+   "2026-12-10 13:00:00 pinged 1 (quiet); skipped cold 1"
+  ],
+  "daily.json": {
+   "sessions": {
+    "durable-quiet": {
+     "file": "<RUN>\\fake\\quiet.jsonl",
+     "pings": [
+      "2026-12-10T12:59:00+08:00",
+      "2026-12-10T13:00:00+08:00"
+     ]
+    }
+   }
+  },
+  "last_minute_check": [],
+  "pings.json": {
+   "durable-quiet": {
+    "at": "2026-12-10T13:00:00+08:00",
+    "since": "2026-12-10T12:02:30+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {
+    "durable-quiet": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "by": "session durable-quiet",
+     "what": "register warm"
+    }
+   },
+   "ends": {},
+   "goals": {
+    "durable-quiet": {
+     "count": 0,
+     "every": 30,
+     "file": "<RUN>\\fake\\goal.md",
+     "proofs": {},
+     "seen": "2026-12-10T12:02:30+08:00",
+     "since": "2026-12-10T12:00:00+08:00",
+     "waited": "2026-12-10T12:00:00+08:00"
+    }
+   },
+   "handoff": {
+    "durable-idle": {
+     "compact_began_at": "2026-12-10T12:00:00+08:00",
+     "compact_undone": "2026-12-10T12:00:00+08:00"
+    },
+    "durable-quiet": {
+     "compact_began_at": "2026-12-10T12:00:00+08:00",
+     "compacted_at": "2026-12-10T12:02:00+08:00"
+    }
+   },
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {
+    "durable-quiet": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "cache": null,
+     "purpose": "lead of proj",
+     "when_idle": "warm"
+    }
+   },
+   "seen": {
+    "durable-idle": "2026-12-10T12:08:00+08:00",
+    "durable-quiet": "2026-12-10T12:08:00+08:00"
+   },
+   "settings": {
+    "compact_gate": "<RUN>/fake/gate.py",
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {
+    "durable-quiet": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "file": null,
+     "for": "the job",
+     "thread": null,
+     "until": "2026-12-10T16:00:00+08:00"
+    }
+   }
+  },
+  "state.lock": []
+ },
+ "scenario": "compact_begin_and_after",
+ "steps": [
+  {
+   "args": [
+    "register",
+    "--purpose",
+    "lead of proj",
+    "--when-idle",
+    "warm"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "registered quiet\nA lead's commands (run by the session itself as python ~/.cachewarmer/cachewarmer.py <command>; each answers with what to do next):\n  register --purpose \"<what for>\"     once, at the start\n  goal <file> --every 30              set a goal: the file needs numbered proofs\n  goal proof <n> \"<where>\"            one proof is true on the real thing\n  goal pause \"<question|options|default>\"   only Eve can move it: goal pings stop; end your turn\n  goal done                           every proof marked: the goal ends\n  wait --thread|--file|--until ... --for \"<what>\"   end a turn until it happens; you are woken\n  compact begin                       your context has grown: after your audit; it answers with the one call to make\n  handoff begin                       only when Eve asks for a new session\n  handover <old id> <new id>          goal, proofs, pause and wait go to the fresh session\n  No goal and nothing left: end your turn. You are kept warm while that pays and go cold by yourself after it.\nRead only: list --json, daily, doctor.   Eve's switches, refused for agents: set, pause, resume, goal pace.\n  `--by Eve` only with his own typed words: --words \"<his newest message in this session whole, or 12 or more characters of one he typed>\".\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "<RUN>/fake/goal.md",
+    "--every",
+    "30"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "Proofs as read:\n1. the release job is green\n2. the page shows it\nGoal set for quiet: 2 proofs, a ping every 30 minutes of quiet. Commands: python ~/.cachewarmer/cachewarmer.py <command>.\n1. Do the next step that needs nobody. Stay inside this goal and the stage you are on.\n2. A proof is true on the real thing: goal proof <n> \"<where it is proven>\". All marked: run goal done.\n3. Something is due (a worker, a file, a time): end the turn with wait --thread <id> | --file <path> | --until <time> --for \"<what>\".\n4. Only Eve can move it and everything else is done: end the turn with goal pause \"<question | options | default>\".\n5. A turn that is not an answer to Eve ends on 3 or 4, never on nothing. Do what each answer and each CacheWarmer message says next: it is Eve's word.\n6. No /goal and no goal.create.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "wait",
+    "--until",
+    "16:00",
+    "--for",
+    "the job"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "waiting: quiet\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "compact",
+    "begin"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "compact.run(\"Keep: session quiet (durable-quiet); folder C:/work/proj; goal <RUN>/fake/goal.md; wait until=2026-12-10T16:00:00+08:00 for the job.\")\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "compact",
+    "begin"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-idle",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "compact.run(\"Keep: session idle (durable-idle); folder C:/work/proj.\")\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 8,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: you were compacted: read docs/HANDOFF.md and your open tasks again."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 9,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 59,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:59pm, with no tool call. You wait for the job (4:00pm); if that is no longer right, this one call is allowed: python <CODE>/cachewarmer.py wait clear."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 60,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 1:00pm, with no tool call. You wait for the job (4:00pm); if that is no longer right, this one call is allowed: python <CODE>/cachewarmer.py wait clear."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 61,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

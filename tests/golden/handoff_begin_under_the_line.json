@@ -1,0 +1,91 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: handoff begin small held back by session durable-small: it saves nothing"
+  ],
+  "state.json": {
+   "changes": {},
+   "ends": {},
+   "goals": {},
+   "handoff": {
+    "durable-small": {
+     "handoff_held": "2026-12-10T12:00:00+08:00"
+    }
+   },
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {},
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {
+    "durable-small": {
+     "at": "2026-12-10T07:00:00+08:00",
+     "tokens": 50000
+    }
+   },
+   "waits": {}
+  },
+  "state.lock": []
+ },
+ "scenario": "handoff_begin_under_the_line",
+ "steps": [
+  {
+   "args": [
+    "handoff",
+    "begin"
+   ],
+   "code": 3,
+   "minute": 0,
+   "own": "durable-small",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "Not begun. CacheWarmer: a handoff at 51k costs about $2 and saves nothing. If Eve asked for it: tell him this in one line and end your turn. If he says it again, run this command again with --by Eve --words \"<his newest message>\".\n",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: wait quiet by session durable-quiet",
+   "2026-12-10 12:02:00 wait: quiet woken, <RUN>\\fake\\done.txt is there"
+  ],
+  "last_minute_check": [],
+  "state.json": {
+   "changes": {},
+   "ends": {},
+   "goals": {},
+   "handoff": {},
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {
+    "durable-quiet": "2026-12-10T12:01:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": []
+ },
+ "scenario": "wait_for_a_file",
+ "steps": [
+  {
+   "args": [
+    "wait",
+    "--file",
+    "<RUN>/fake/done.txt"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "waiting: quiet\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 2,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: <RUN>\\fake\\done.txt is there; continue."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 3,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

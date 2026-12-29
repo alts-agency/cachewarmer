@@ -1,0 +1,191 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: register warm old by session durable-old",
+   "2026-12-10 12:00:00 change: wait old by session durable-old",
+   "2026-12-10 12:00:00 change: goal pause old by session durable-old",
+   "2026-12-10 12:00:00 change: handover old -> new by Eve",
+   "2026-12-10 12:01:00 handover: old ended"
+  ],
+  "last_minute_check": [],
+  "state.json": {
+   "changes": {
+    "durable-old": {
+     "at": "2026-12-10T12:01:00+08:00",
+     "by": "CacheWarmer after a handover",
+     "what": "set off"
+    }
+   },
+   "ends": {},
+   "goals": {
+    "durable-new": {
+     "every": 15,
+     "file": "<RUN>/fake/goal.md",
+     "paused": {
+      "at": "2026-12-10T12:00:00+08:00",
+      "by": "session durable-old",
+      "text": "which?"
+     },
+     "seen": "2026-12-10T11:58:00+08:00",
+     "since": "2026-12-10T07:00:00+08:00"
+    }
+   },
+   "handoff": {},
+   "off": [
+    "durable-old"
+   ],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {
+    "durable-new": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "cache": null,
+     "handed_from": {
+      "at": "2026-12-10T12:00:00+08:00",
+      "context": 301002,
+      "id": "durable-old"
+     },
+     "purpose": "lead of proj",
+     "when_idle": "warm"
+    }
+   },
+   "seen": {
+    "durable-new": "2026-12-10T12:01:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": []
+ },
+ "scenario": "handover_with_goal_and_pause",
+ "steps": [
+  {
+   "args": [
+    "register",
+    "--purpose",
+    "lead of proj",
+    "--when-idle",
+    "warm"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-old",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "registered old\nA lead's commands (run by the session itself as python ~/.cachewarmer/cachewarmer.py <command>; each answers with what to do next):\n  register --purpose \"<what for>\"     once, at the start\n  goal <file> --every 30              set a goal: the file needs numbered proofs\n  goal proof <n> \"<where>\"            one proof is true on the real thing\n  goal pause \"<question|options|default>\"   only Eve can move it: goal pings stop; end your turn\n  goal done                           every proof marked: the goal ends\n  wait --thread|--file|--until ... --for \"<what>\"   end a turn until it happens; you are woken\n  compact begin                       your context has grown: after your audit; it answers with the one call to make\n  handoff begin                       only when Eve asks for a new session\n  handover <old id> <new id>          goal, proofs, pause and wait go to the fresh session\n  No goal and nothing left: end your turn. You are kept warm while that pays and go cold by yourself after it.\nRead only: list --json, daily, doctor.   Eve's switches, refused for agents: set, pause, resume, goal pace.\n  `--by Eve` only with his own typed words: --words \"<his newest message in this session whole, or 12 or more characters of one he typed>\".\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "wait",
+    "--until",
+    "23:59",
+    "--for",
+    "the job"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-old",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "waiting: old\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "pause",
+    "which?"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-old",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "Goal paused for old: which?\nGoal pings have stopped, and Eve's message ends the pause. End your turn: you are kept warm while that pays and go cold by yourself after it; Eve's message reaches you either way.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "handover",
+    "durable-old",
+    "durable-new",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "handed over old to new\nThe pause moved with the goal: its pings and its wake are held, as on the old session.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

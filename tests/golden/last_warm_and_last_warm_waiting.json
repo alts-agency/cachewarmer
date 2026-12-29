@@ -1,0 +1,369 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: wait b by session durable-b",
+   "2026-12-10 12:00:00 handoff: a told (told_at, reborn_since)",
+   "2026-12-10 12:00:00 handoff: b told (told_at)",
+   "2026-12-10 12:00:00 pinged 2 (a, b); skipped none",
+   "2026-12-10 12:01:00 pinged 2 (a, b); skipped none"
+  ],
+  "daily.json": {
+   "reported": "2026-12-10",
+   "sessions": {
+    "durable-a": {
+     "file": "<RUN>\\fake\\a.jsonl",
+     "pings": [
+      "2026-12-10T12:00:00+08:00",
+      "2026-12-10T12:01:00+08:00"
+     ]
+    },
+    "durable-b": {
+     "file": "<RUN>\\fake\\b.jsonl",
+     "pings": [
+      "2026-12-10T12:00:00+08:00",
+      "2026-12-10T12:01:00+08:00"
+     ]
+    }
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-a\", \"at\": \"2026-12-10T11:10:00+08:00\", \"kind\": \"work\", \"context\": 401002, \"read\": 400000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:10:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:10:00+08:00\"}",
+   "{\"id\": \"durable-b\", \"at\": \"2026-12-10T11:10:00+08:00\", \"kind\": \"work\", \"context\": 401002, \"read\": 400000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:10:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:10:00+08:00\"}"
+  ],
+  "last_check": [],
+  "pings.json": {
+   "durable-a": {
+    "at": "2026-12-10T12:01:00+08:00",
+    "since": "2026-12-10T11:10:00+08:00"
+   },
+   "durable-b": {
+    "at": "2026-12-10T12:01:00+08:00",
+    "since": "2026-12-10T11:10:00+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {},
+   "ends": {},
+   "goals": {},
+   "handoff": {
+    "durable-a": {
+     "cold_last_warm_at": "2026-12-10T12:00:00+08:00",
+     "reborn_since": "2026-12-10T11:10:00+08:00",
+     "told_at": "2026-12-10T12:00:00+08:00"
+    },
+    "durable-b": {
+     "told_at": "2026-12-10T12:00:00+08:00"
+    }
+   },
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {
+    "durable-a": "2026-12-10T12:01:00+08:00",
+    "durable-b": "2026-12-10T12:00:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 1,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {
+    "durable-a": {
+     "at": "2026-12-10T07:00:00+08:00",
+     "tokens": 100000
+    },
+    "durable-b": {
+     "at": "2026-12-10T07:00:00+08:00",
+     "tokens": 100000
+    }
+   },
+   "waits": {
+    "durable-b": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "file": null,
+     "for": "the job",
+     "thread": null,
+     "until": "2026-12-10T23:59:00+08:00"
+    }
+   }
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-10T12:01:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 401002,
+     "goal": null,
+     "handoff": {
+      "began_at": null,
+      "reminded_at": null,
+      "told_at": "2026-12-10T12:00:00+08:00",
+      "top_at": null
+     },
+     "id": "durable-a",
+     "idle_min": 51,
+     "name": "a",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": 100000,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 401002,
+        "growth_per_step": 0,
+        "max": 401002,
+        "start": 401002
+       },
+       "from": "2026-12-10T11:10:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:10:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 400000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 401002,
+     "goal": null,
+     "handoff": {
+      "began_at": null,
+      "reminded_at": null,
+      "told_at": "2026-12-10T12:00:00+08:00",
+      "top_at": null
+     },
+     "id": "durable-b",
+     "idle_min": 51,
+     "name": "b",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": 100000,
+     "state": "waiting",
+     "stretches": [
+      {
+       "context": {
+        "end": 401002,
+        "growth_per_step": 0,
+        "max": 401002,
+        "start": 401002
+       },
+       "from": "2026-12-10T11:10:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:10:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 400000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": {
+      "file": null,
+      "thread": null,
+      "until": "2026-12-10T23:59:00+08:00"
+     }
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-a": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\a.jsonl",
+    "first": "2026-12-10T11:10:00+08:00",
+    "head": "e09ee0a600707ae36be2a0ea6de28ff8f80e8d6a",
+    "name": "a",
+    "offset": 351,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:01:00+08:00",
+    "start": {
+     "context_after": 401002,
+     "done": false,
+     "read_tokens": 400000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-b": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\b.jsonl",
+    "first": "2026-12-10T11:10:00+08:00",
+    "head": "e09ee0a600707ae36be2a0ea6de28ff8f80e8d6a",
+    "name": "b",
+    "offset": 351,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:01:00+08:00",
+    "start": {
+     "context_after": 401002,
+     "done": false,
+     "read_tokens": 400000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "last_warm_and_last_warm_waiting",
+ "steps": [
+  {
+   "args": [
+    "wait",
+    "--until",
+    "23:59",
+    "--for",
+    "the job"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-b",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "waiting: b\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-a",
+     "CacheWarmer: compact signal\nYour context is 401k. At the next end of a piece of work do your audit, then run `python <CODE>/cachewarmer.py compact begin` and do what it answers. This counts as Eve's yes. CacheWarmer: you are about to go cold at 401k. Compact first. Do your audit, then run `python <CODE>/cachewarmer.py compact begin` and do what it answers. This counts as Eve's yes. Do that although what follows asks for no tool call. CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:00pm, with no tool call."
+    ],
+    [
+     "send",
+     "--follow-up",
+     "active-b",
+     "CacheWarmer: compact signal\nYour context is 401k. At the next end of a piece of work do your audit, then run `python <CODE>/cachewarmer.py compact begin` and do what it answers. This counts as Eve's yes. Do that although what follows asks for no tool call. CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:00pm, with no tool call. You wait for the job (11:59pm); if that is no longer right, this one call is allowed: python <CODE>/cachewarmer.py wait clear."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-a",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:01pm, with no tool call."
+    ],
+    [
+     "send",
+     "--follow-up",
+     "active-b",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:01pm, with no tool call. You wait for the job (11:59pm); if that is no longer right, this one call is allowed: python <CODE>/cachewarmer.py wait clear."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

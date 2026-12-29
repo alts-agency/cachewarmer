@@ -1,0 +1,89 @@
+{
+ "home": {
+  "last_minute_check": [],
+  "state.json": {
+   "settings": {
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "lead_tools": true,
+    "owner": "Eve",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ]
+   }
+  }
+ },
+ "scenario": "five_minute_session",
+ "steps": [
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 4,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 20,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "list",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 20,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\"paused_until\": null, \"unchecked_min\": null, \"cache_long\": true, \"context_sizes\": [380000, 450000], \"saved\": null, \"sessions\": [{\"sessionId\": \"durable-quiet\", \"name\": \"quiet\", \"project\": \"proj\", \"idle_min\": 23, \"busy_min\": null, \"warm\": true, \"cache\": \"5m\", \"cache_from\": \"detected\", \"purpose\": null, \"registered\": false, \"changed\": null, \"next_ping\": null, \"reason\": \"5-minute cache\", \"never_pinged\": true, \"state\": \"idle\", \"stuck\": false, \"clients\": null, \"context\": 301002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}]}\n",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+name: clean
+
+# The install is typed on computers that have never seen CacheWarmer.
+#
+# A push tries the install only in alts-agency/cachewarmer, the program's own repository, and only where one of the files below
+# changed. The minutes of a private repository are counted for its whole organisation, so no other one pays for the same push
+# again: there its run has only skipped jobs, which count nothing. By hand (`Run workflow`, for any branch) it starts in any
+# repository. A run counts about 33 minutes without the Mac, and up to about 133 with it: a minute on Windows counts two, on a
+# Mac ten. The Mac's walk runs only in some of these runs: see the job `mac`.
+# A change of the program's other files alone (cachewarmer.py, start.py, compact_check.py, assets) starts no run and is tried by hand.
+#
+# To see that a green run means something, start it twice by hand with a `fault`: a wrong file name is then put into the served
+# scripts, never into the repo or the archive that is installed. With `install` the jobs `windows` and `linux` must be red in
+# step d and `linux-crontab` in step c, with `remove` all three in step h. The Mac is left out, as its scripts are those of Linux.
+# The two may run at the same time, and beside a run without a fault: see `concurrency`.
+on:
+  workflow_dispatch:
+    inputs:
+      fault:
+        description: A wrong file name in the install or the removal scripts, which must turn the run red
+        type: choice
+        options: [none, install, remove]
+        default: none
+  push:
+    branches: [main]
+    paths:
+      - install.ps1
+      - uninstall.ps1
+      - install.sh
+      - uninstall.sh
+      - install.py
+      - tray.pyw
+      - requirements.txt
+      - tests/ci_*.py
+      - .github/workflows/clean.yml
+
+permissions:
+  contents: read
+
+# A new push ends the run before it, also one by hand without a fault. A run with a fault has a group of its own, so that it ends
+# no real run. On a push the input is empty, which must give the same group as `none`.
+# In another repository than alts-agency/cachewarmer all jobs of a push are skipped. The group is looked at before that, so such a
+# push has a group of its own: it ends no run started by hand.
+concurrency:
+  group: clean-${{ inputs.fault != 'none' && inputs.fault || '' }}-${{ github.ref }}${{ github.event_name == 'push' && github.repository != 'alts-agency/cachewarmer' && '-skipped' || '' }}
+  cancel-in-progress: true
+
+env:
+  FAULT: ${{ inputs.fault }}
+
+jobs:
+  # Both Linux walks and the Mac's wait in step e for a check that comes at a quarter hour. This job waits for it once, at most
+  # 14 minutes, and ends 390 to 450 seconds before one, so that they have time for the start of their runner and their other
+  # steps: in one run the Mac's runner came 308 seconds after this job had ended, those of Linux after 23. A walk misses the
+  # quarter hour when its runner came later still or its steps a to d were slow. On Linux it then waits for the next one as long
+  # as its time lasts, 1,080 seconds: it fails in step e or later, or is green all the same. On a Mac it has 540 seconds and ends
+  # at once in step e when they are over before the next one; one whose runner came very late may reach that, and then fail in
+  # a later step or be green. A check that came after more than 450 seconds of step e shows a missed quarter hour also in a
+  # green run.
+  # When a Mac missed the quarter hour, repeat the run with `Re-run all jobs`. Where walks miss it again and again, on a Mac or
+  # on Linux, raise BEFORE in ci_before.py, but only together with MAC_WALK_WITHIN in ci_install.py and the limit of the job
+  # `mac`, because a Mac whose runner comes at once waits that much longer. Mind the 150 counted minutes of a run: 10 on a Mac
+  # count 100.
+  # Before it waits it says whether the Mac's walk runs. For that it needs the history, not the last commit alone.
+  # To repeat a red walk take `Re-run all jobs`: `Re-run failed jobs` leaves this one out.
+  # Where its condition skips this job, GitHub skips the three that need it too.
+  before:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'alts-agency/cachewarmer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      mac: ${{ steps.before.outputs.mac }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: before
+        run: python3 tests/ci_before.py
+        env:
+          EVENT: ${{ github.event_name }}
+          COMMIT_BEFORE: ${{ github.event.before }}
+
+  windows:
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'alts-agency/cachewarmer'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      # cmd, because Windows PowerShell started from pwsh inherits its PSModulePath and misses modules of its own
+      - run: python tests/ci_install.py
+        shell: cmd
+      # The screen with the opened window. The icon itself is not looked for in it, because Windows may keep a new icon folded
+      # away: its process, the click on it and the window that opens stand in for it. The click is a message, so Windows does not
+      # let the window come to the front: tests/ci_tray.py puts it above the runner's console, and one still covered makes the job red.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-windows
+          path: ${{ runner.temp }}/pictures
+          retention-days: 14
+
+  linux:
+    needs: before
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      # a runner's step is no login: a systemd user session, as every desktop has one, is started here and waited for
+      - run: |
+          sudo loginctl enable-linger "$USER"
+          sudo systemctl start "user@$(id -u).service"
+          echo "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" >> "$GITHUB_ENV"
+      - run: xvfb-run -a -s "-screen 0 1280x1024x24" python3 tests/ci_install.py
+      # The screen with the opened window. This screen has no panel, so the icon itself cannot be seen: its process, the click
+      # sent to its window and the window that opens stand in for it.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-linux
+          path: ${{ runner.temp }}/pictures
+          retention-days: 14
+
+  # the same Ubuntu without that session and without a screen: the line that the install prints goes into the crontab
+  linux-crontab:
+    needs: before
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      # cron runs on every Ubuntu that someone uses, and whether it does on a runner is not known: where it does, nothing changes
+      - run: sudo systemctl start cron
+      - run: python3 tests/ci_install.py crontab
+
+  # A minute on a Mac counts ten. So it runs by hand without a fault, and on a push only when install.sh, uninstall.sh, install.py, tray.pyw,
+  # requirements.txt or this file changed. A new push ends the run before it, maybe before the Mac had its turn: so the commits
+  # before the push count too, back to the first gap of 30 minutes or more between two that touched a path of the list above.
+  # ci_before.py decides it.
+  # For the same reason it has a limit of its own, and the walk 540 seconds, which are mostly over before another quarter hour
+  # comes: see the job `before`. In step f a click on the icon opens its menu there, and `Open CacheWarmer` is chosen in it.
+  # The walk is that of a Mac without a Python of its own, as Apple ships it: the runner's are moved aside during step c, so that
+  # uv brings one, and are back before step d.
+  mac:
+    if: needs.before.outputs.mac == 'true'
+    needs: before
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 tests/ci_install.py
+      # mac.png: the screen with the opened window. mac-install-1.png to -6.png: the screen during step c, every 2 seconds from
+      # the moment the background check is made, for what macOS says of it. Its own list of background items is in the log of the
+      # walk, after step c. A picture or a list that fails is said there in one line and does not make the job red.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-mac
+          path: ${{ runner.temp }}/pictures
+          retention-days: 14

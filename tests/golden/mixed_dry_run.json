@@ -1,0 +1,324 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 pinged 1 (quiet); skipped busy 1, recent 1"
+  ],
+  "daily.json": {
+   "reported": "2026-12-10",
+   "sessions": {
+    "durable-quiet": {
+     "file": "<RUN>\\fake\\quiet.jsonl",
+     "pings": [
+      "2026-12-10T12:00:00+08:00"
+     ]
+    }
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T11:21:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:21:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:21:00+08:00\"}",
+   "{\"id\": \"durable-fresh\", \"at\": \"2026-12-10T11:55:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:55:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:55:00+08:00\"}",
+   "{\"id\": \"durable-working\", \"at\": \"2026-12-10T10:30:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T10:30:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T10:30:00+08:00\"}"
+  ],
+  "last_check": [],
+  "pings.json": {
+   "durable-quiet": {
+    "at": "2026-12-10T12:00:00+08:00",
+    "since": "2026-12-10T11:21:00+08:00"
+   }
+  },
+  "state.json": {
+   "settings": {
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "lead_tools": true,
+    "owner": "Eve",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ]
+   }
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-10T12:00:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-quiet",
+     "idle_min": 39,
+     "name": "quiet",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:21:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:21:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-fresh",
+     "idle_min": 5,
+     "name": "fresh",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:55:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:55:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-working",
+     "idle_min": 90,
+     "name": "working",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "working",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T10:30:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T10:30:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-fresh": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\fresh.jsonl",
+    "first": "2026-12-10T11:55:00+08:00",
+    "head": "11a40ceaa47853e3fb7347c11efc86801f500359",
+    "name": "fresh",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:00:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-quiet": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\quiet.jsonl",
+    "first": "2026-12-10T11:21:00+08:00",
+    "head": "f9a8c447654ebdbe56db196e87b8fb651c48645c",
+    "name": "quiet",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:00:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-working": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\working.jsonl",
+    "first": "2026-12-10T10:30:00+08:00",
+    "head": "afc8560fb1949f6c829dd5ddbbbb03076354c836",
+    "name": "working",
+    "offset": 335,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:00:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "mixed_dry_run",
+ "steps": [
+  {
+   "args": [
+    "check",
+    "--dry-run"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "would ping       idle    39 min  quiet\nskip: recent     idle     5 min  fresh\nskip: busy       idle    90 min  working\ndry run, nothing sent: would ping 1 (quiet); skipped busy 1, recent 1\neach with: prime-agent send --follow-up <id> \"CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.\"\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:00pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--dry-run"
+   ],
+   "code": 0,
+   "minute": 1,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "would ping       idle    40 min  quiet\nskip: recent     idle     6 min  fresh\nskip: busy       idle    91 min  working\ndry run, nothing sent: would ping 1 (quiet); skipped busy 1, recent 1\neach with: prime-agent send --follow-up <id> \"CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.\"\n",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

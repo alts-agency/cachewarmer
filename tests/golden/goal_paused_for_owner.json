@@ -1,0 +1,151 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: goal pause quiet by session durable-quiet",
+   "2026-12-10 12:30:00 pinged 0; goal pinged 1 (quiet); skipped none",
+   "2026-12-10 12:30:00 change: goal pause ended for quiet by Eve"
+  ],
+  "daily.json": {
+   "sessions": {
+    "durable-quiet": {
+     "file": "<RUN>\\fake\\quiet.jsonl",
+     "goals": [
+      "2026-12-10T12:30:00+08:00"
+     ],
+     "pings": []
+    }
+   }
+  },
+  "last_minute_check": [],
+  "pings.json": {
+   "durable-quiet": {
+    "at": "2026-12-10T12:30:00+08:00",
+    "goal": "2026-12-10T12:30:00+08:00",
+    "since": "2026-12-10T11:40:00+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {},
+   "ends": {},
+   "goals": {
+    "durable-quiet": {
+     "every": 15,
+     "file": "<RUN>/fake/goal.md",
+     "last_ping_at": "2026-12-10T12:30:00+08:00",
+     "seen": "2026-12-10T12:29:00+08:00",
+     "since": "2026-12-10T07:00:00+08:00"
+    }
+   },
+   "handoff": {},
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {
+    "durable-quiet": "2026-12-10T12:00:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": []
+ },
+ "scenario": "goal_paused_for_owner",
+ "steps": [
+  {
+   "args": [
+    "goal",
+    "pause",
+    "which of the two?"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "Goal paused for quiet: which of the two?\nGoal pings have stopped, and Eve's message ends the pause. End your turn: you are kept warm while that pays and go cold by yourself after it; Eve's message reaches you either way.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 30,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer goal ping 12:30pm: continue the goal in <RUN>/fake/goal.md. Go on with the next step that needs nobody. None left: wait (something is due) or goal pause (only Eve can move it)."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

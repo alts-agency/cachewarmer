@@ -1,0 +1,529 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 pinged 0; skipped recent 1",
+   "2026-12-10 12:00:00 change: register warm quiet by session durable-quiet",
+   "2026-12-11 12:10:00 change: compact begin quiet by session durable-quiet",
+   "2026-12-11 12:30:00 handoff: quiet told (compacted_at)",
+   "2026-12-11 12:30:00 pinged 0; skipped cold 1",
+   "2026-12-12 00:40:00 pinged 0; skipped cold 1"
+  ],
+  "daily.json": {
+   "reported": "2026-12-12",
+   "sessions": {}
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T11:55:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:55:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:55:00+08:00\"}"
+  ],
+  "daily/2026-12-11.json": {
+   "date": "2026-12-11",
+   "leads": [
+    {
+     "cold": [
+      {
+       "at": "2026-12-11T12:15:00+08:00",
+       "usd": 0.5,
+       "why": "compacted"
+      }
+     ],
+     "compactions": [
+      {
+       "after": {
+        "steps": 2,
+        "tokens": {
+         "read": 71000,
+         "written": 31000
+        },
+        "usd": 1.0
+       },
+       "asked_after": [
+        "compact"
+       ],
+       "at": "2026-12-11T12:12:00+08:00",
+       "audit": {
+        "at": "2026-12-11T12:09:00+08:00",
+        "from": "last message before it",
+        "steps": 1,
+        "tokens": {
+         "read": 391000,
+         "written": 1000
+        },
+        "usd": 0.5
+       },
+       "began_at": "2026-12-11T12:10:00+08:00",
+       "check": null,
+       "compaction": {
+        "steps": 0,
+        "tokens": {
+         "read": 392000,
+         "written": 0
+        },
+        "usd": 0.45
+       },
+       "context_after": 50002,
+       "context_before": 392002,
+       "harness": {
+        "steps": 0,
+        "tokens": {
+         "read": 0,
+         "written": 20000
+        },
+        "usd": 0.45
+       },
+       "id": "durable-quiet",
+       "unbegun": false,
+       "usd": 2.4
+      },
+      {
+       "after": null,
+       "asked_after": [],
+       "at": "2026-12-11T12:20:00+08:00",
+       "audit": {
+        "at": "2026-12-11T12:18:00+08:00",
+        "from": "last message before it",
+        "steps": 1,
+        "tokens": {
+         "read": 60000,
+         "written": 1000
+        },
+        "usd": 0.5
+       },
+       "began_at": null,
+       "check": null,
+       "compaction": {
+        "steps": 0,
+        "tokens": {
+         "read": 61000,
+         "written": 0
+        },
+        "usd": 0.45
+       },
+       "context_after": null,
+       "context_before": 61002,
+       "harness": {
+        "steps": 0,
+        "tokens": {
+         "read": 0,
+         "written": 0
+        },
+        "usd": 0
+       },
+       "id": "durable-quiet",
+       "unbegun": true,
+       "usd": 0.95
+      }
+     ],
+     "context": {
+      "end": 61002,
+      "growth_per_step": 3000,
+      "max": 392002,
+      "start": 391002
+     },
+     "ended": null,
+     "handoff": null,
+     "handoffs": [],
+     "id": "durable-quiet",
+     "name": "quiet",
+     "project": "proj",
+     "saved": 0.0,
+     "stretches": [
+      {
+       "context": {
+        "end": 392002,
+        "growth_per_step": 1000,
+        "max": 392002,
+        "start": 391002
+       },
+       "from": "2026-12-11T12:05:00+08:00",
+       "steps": 2,
+       "to": "2026-12-11T12:09:00+08:00"
+      },
+      {
+       "context": {
+        "end": 61002,
+        "growth_per_step": 5500,
+        "max": 61002,
+        "start": 50002
+       },
+       "from": "2026-12-11T12:15:00+08:00",
+       "steps": 3,
+       "to": "2026-12-11T12:19:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 1,
+      "steps": 5,
+      "tokens": {
+       "out": 7400,
+       "read": 1365000,
+       "written_1h": 54000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.5,
+       "total": 3.85,
+       "wait": 0.0,
+       "work": 3.35
+      },
+      "wait_steps": 0,
+      "work_steps": 4
+     }
+    }
+   ],
+   "machine": "<HOST>",
+   "projects": {
+    "proj": {
+     "pings": 0,
+     "rebuilds": 1,
+     "steps": 5,
+     "tokens": {
+      "out": 7400,
+      "read": 1365000,
+      "written_1h": 54000,
+      "written_5m": 0
+     },
+     "usd_equiv": {
+      "ping": 0.0,
+      "rebuild": 0.5,
+      "total": 3.85,
+      "wait": 0.0,
+      "work": 3.35
+     },
+     "wait_steps": 0,
+     "work_steps": 4
+    }
+   },
+   "total": {
+    "compactions": {
+     "count": 2,
+     "counted": 1,
+     "median_usd": 2.4,
+     "note": "holds the replies from the signal or the turn of `compact begin` to the compaction (audit), the compaction, what the harness ran within three minutes after it and the replies up to the first with text (after); one with a part not known is not in the median",
+     "unbegun": 1
+    },
+    "pings": 0,
+    "rebuilds": 1,
+    "saved": 0.0,
+    "steps": 5,
+    "tokens": {
+     "out": 7400,
+     "read": 1365000,
+     "written_1h": 54000,
+     "written_5m": 0
+    },
+    "usd_equiv": {
+     "ping": 0.0,
+     "rebuild": 0.5,
+     "total": 3.85,
+     "wait": 0.0,
+     "work": 3.35
+    },
+    "wait_steps": 0,
+    "work_steps": 4
+   }
+  },
+  "daily/2026-12-11.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T12:05:00+08:00\", \"kind\": \"work\", \"context\": 391002, \"read\": 390000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-11T12:00:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-11T12:00:00+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T12:09:00+08:00\", \"kind\": \"work\", \"context\": 392002, \"read\": 391000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-11T12:09:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-11T12:00:00+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T12:12:00+08:00\", \"kind\": \"work\", \"context\": null, \"read\": 392000, \"written\": 0, \"out\": 3000, \"usd\": 0.45, \"cache\": null, \"turn\": \"2026-12-11T12:12:00+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T12:13:00+08:00\", \"kind\": \"work\", \"context\": null, \"read\": 0, \"written\": 20000, \"out\": 900, \"usd\": 0.45, \"cache\": \"1h\", \"turn\": \"2026-12-11T12:13:00+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T12:15:00+08:00\", \"kind\": \"rebuild\", \"context\": 50002, \"read\": 20000, \"written\": 30000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-11T12:15:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 1.9999999999999998e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-11T12:00:00+08:00\", \"cold\": \"compacted\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T12:16:00+08:00\", \"kind\": \"work\", \"context\": 52002, \"read\": 51000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-11T12:16:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-11T12:00:00+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T12:19:00+08:00\", \"kind\": \"work\", \"context\": 61002, \"read\": 60000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-11T12:18:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-11T12:18:00+08:00\"}",
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-11T12:20:00+08:00\", \"kind\": \"work\", \"context\": null, \"read\": 61000, \"written\": 0, \"out\": 3000, \"usd\": 0.45, \"cache\": null, \"turn\": \"2026-12-11T12:20:00+08:00\"}"
+  ],
+  "last_check": [],
+  "state.json": {
+   "changes": {
+    "durable-quiet": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "by": "session durable-quiet",
+     "what": "register warm"
+    }
+   },
+   "ends": {},
+   "goals": {},
+   "handoff": {
+    "durable-quiet": {
+     "compact_began_at": "2026-12-11T12:10:00+08:00",
+     "compacted_at": "2026-12-11T12:20:00+08:00"
+    }
+   },
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {
+    "durable-quiet": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "cache": null,
+     "purpose": "lead of proj",
+     "when_idle": "warm"
+    }
+   },
+   "seen": {
+    "durable-quiet": "2026-12-11T12:30:00+08:00"
+   },
+   "settings": {
+    "compact_gate": "<RUN>/fake/gate.py",
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {
+    "durable-quiet": {
+     "at": "2026-12-11T12:30:00+08:00",
+     "tokens": 52002
+    }
+   },
+   "waits": {}
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-12T00:40:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": null,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-quiet",
+     "idle_min": 741,
+     "name": "quiet",
+     "project": "proj",
+     "purpose": "lead of proj",
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 0,
+      "tokens": {
+       "out": 0,
+       "read": 0,
+       "written_1h": 0,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.0,
+       "wait": 0.0,
+       "work": 0.0
+      },
+      "wait_steps": 0,
+      "work_steps": 0
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-quiet": {
+    "asked_at": "2026-12-11T12:18:00+08:00",
+    "cache": "1h",
+    "compactions": [
+     {
+      "at": "2026-12-11T12:12:00+08:00",
+      "before": 392002,
+      "began_at": "2026-12-11T12:10:00+08:00",
+      "context_after": 50002,
+      "text_at": "2026-12-11T12:16:00+08:00",
+      "word": null,
+      "word_at": null
+     },
+     {
+      "at": "2026-12-11T12:20:00+08:00",
+      "before": 61002,
+      "began_at": null,
+      "text_at": null,
+      "word": null,
+      "word_at": null
+     }
+    ],
+    "file": "<RUN>\\fake\\quiet.jsonl",
+    "first": "2026-12-10T11:55:00+08:00",
+    "head": "11a40ceaa47853e3fb7347c11efc86801f500359",
+    "name": "quiet",
+    "offset": 3443,
+    "opened": "real",
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-12T00:40:00+08:00",
+    "start": {
+     "context_after": 52002,
+     "done": true,
+     "read_tokens": 1152000,
+     "steps": 5,
+     "usd": 2.5,
+     "written_tokens": 34000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "compact_day_file",
+ "steps": [
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "register",
+    "--purpose",
+    "lead of proj",
+    "--when-idle",
+    "warm"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "registered quiet\nA lead's commands (run by the session itself as python ~/.cachewarmer/cachewarmer.py <command>; each answers with what to do next):\n  register --purpose \"<what for>\"     once, at the start\n  goal <file> --every 30              set a goal: the file needs numbered proofs\n  goal proof <n> \"<where>\"            one proof is true on the real thing\n  goal pause \"<question|options|default>\"   only Eve can move it: goal pings stop; end your turn\n  goal done                           every proof marked: the goal ends\n  wait --thread|--file|--until ... --for \"<what>\"   end a turn until it happens; you are woken\n  compact begin                       your context has grown: after your audit; it answers with the one call to make\n  handoff begin                       only when Eve asks for a new session\n  handover <old id> <new id>          goal, proofs, pause and wait go to the fresh session\n  No goal and nothing left: end your turn. You are kept warm while that pays and go cold by yourself after it.\nRead only: list --json, daily, doctor.   Eve's switches, refused for agents: set, pause, resume, goal pace.\n  `--by Eve` only with his own typed words: --words \"<his newest message in this session whole, or 12 or more characters of one he typed>\".\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "compact",
+    "begin"
+   ],
+   "code": 0,
+   "minute": 1450,
+   "own": "durable-quiet",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "compact.run(\"Keep: session quiet (durable-quiet); folder C:/work/proj.\")\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1470,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: you were compacted: read docs/HANDOFF.md and your open tasks again."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 2200,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "daily",
+    "--date",
+    "2026-12-11"
+   ],
+   "code": 0,
+   "minute": 2201,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "2026-12-11  <HOST>  (dollars: what the replies would cost on the API)\nlead                        project            steps    work    wait    ping rebuild   $ total    $ work    $ wait    $ ping $ rebuild   $ saved   ctx max  handoffs\nquiet                       proj                   5       4       0       0       1      3.85      3.35      0.00      0.00      0.50      0.00    392002          \ntotal                                              5       4       0       0       1      3.85      3.35      0.00      0.00      0.50      0.00                    \ncompactions: 2, median $2.40 of audit + compaction + harness + after of 1, 1 of them with no `compact begin`; holds the replies from the signal or the turn of `compact begin` to the compaction (audit), the compaction, what the harness ran within three minutes after it and the replies up to the first with text (after); one with a part not known is not in the median\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "daily",
+    "--date",
+    "2026-12-11",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 2201,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\n \"machine\": \"<HOST>\",\n \"date\": \"2026-12-11\",\n \"leads\": [\n  {\n   \"id\": \"durable-quiet\",\n   \"name\": \"quiet\",\n   \"project\": \"proj\",\n   \"today\": {\n    \"steps\": 5,\n    \"work_steps\": 4,\n    \"wait_steps\": 0,\n    \"pings\": 0,\n    \"rebuilds\": 1,\n    \"tokens\": {\n     \"read\": 1365000,\n     \"written_5m\": 0,\n     \"written_1h\": 54000,\n     \"out\": 7400\n    },\n    \"usd_equiv\": {\n     \"total\": 3.85,\n     \"work\": 3.35,\n     \"wait\": 0.0,\n     \"rebuild\": 0.5,\n     \"ping\": 0.0\n    }\n   },\n   \"context\": {\n    \"start\": 391002,\n    \"end\": 61002,\n    \"max\": 392002,\n    \"growth_per_step\": 3000\n   },\n   \"stretches\": [\n    {\n     \"from\": \"2026-12-11T12:05:00+08:00\",\n     \"to\": \"2026-12-11T12:09:00+08:00\",\n     \"steps\": 2,\n     \"context\": {\n      \"start\": 391002,\n      \"end\": 392002,\n      \"max\": 392002,\n      \"growth_per_step\": 1000\n     }\n    },\n    {\n     \"from\": \"2026-12-11T12:15:00+08:00\",\n     \"to\": \"2026-12-11T12:19:00+08:00\",\n     \"steps\": 3,\n     \"context\": {\n      \"start\": 50002,\n      \"end\": 61002,\n      \"max\": 61002,\n      \"growth_per_step\": 5500\n     }\n    }\n   ],\n   \"ended\": null,\n   \"handoffs\": [],\n   \"handoff\": null,\n   \"saved\": 0.0,\n   \"compactions\": [\n    {\n     \"id\": \"durable-quiet\",\n     \"at\": \"2026-12-11T12:12:00+08:00\",\n     \"began_at\": \"2026-12-11T12:10:00+08:00\",\n     \"unbegun\": false,\n     \"context_before\": 392002,\n     \"context_after\": 50002,\n     \"audit\": {\n      \"from\": \"last message before it\",\n      \"at\": \"2026-12-11T12:09:00+08:00\",\n      \"steps\": 1,\n      \"usd\": 0.5,\n      \"tokens\": {\n       \"read\": 391000,\n       \"written\": 1000\n      }\n     },\n     \"compaction\": {\n      \"steps\": 0,\n      \"usd\": 0.45,\n      \"tokens\": {\n       \"read\": 392000,\n       \"written\": 0\n      }\n     },\n     \"harness\": {\n      \"steps\": 0,\n      \"usd\": 0.45,\n      \"tokens\": {\n       \"read\": 0,\n       \"written\": 20000\n      }\n     },\n     \"after\": {\n      \"steps\": 2,\n      \"usd\": 1.0,\n      \"tokens\": {\n       \"read\": 71000,\n       \"written\": 31000\n      }\n     },\n     \"check\": null,\n     \"usd\": 2.4,\n     \"asked_after\": [\n      \"compact\"\n     ]\n    },\n    {\n     \"id\": \"durable-quiet\",\n     \"at\": \"2026-12-11T12:20:00+08:00\",\n     \"began_at\": null,\n     \"unbegun\": true,\n     \"context_before\": 61002,\n     \"context_after\": null,\n     \"audit\": {\n      \"from\": \"last message before it\",\n      \"at\": \"2026-12-11T12:18:00+08:00\",\n      \"steps\": 1,\n      \"usd\": 0.5,\n      \"tokens\": {\n       \"read\": 60000,\n       \"written\": 1000\n      }\n     },\n     \"compaction\": {\n      \"steps\": 0,\n      \"usd\": 0.45,\n      \"tokens\": {\n       \"read\": 61000,\n       \"written\": 0\n      }\n     },\n     \"harness\": {\n      \"steps\": 0,\n      \"usd\": 0,\n      \"tokens\": {\n       \"read\": 0,\n       \"written\": 0\n      }\n     },\n     \"after\": null,\n     \"check\": null,\n     \"usd\": 0.95,\n     \"asked_after\": []\n    }\n   ],\n   \"cold\": [\n    {\n     \"at\": \"2026-12-11T12:15:00+08:00\",\n     \"why\": \"compacted\",\n     \"usd\": 0.5\n    }\n   ]\n  }\n ],\n \"total\": {\n  \"steps\": 5,\n  \"work_steps\": 4,\n  \"wait_steps\": 0,\n  \"pings\": 0,\n  \"rebuilds\": 1,\n  \"tokens\": {\n   \"read\": 1365000,\n   \"written_5m\": 0,\n   \"written_1h\": 54000,\n   \"out\": 7400\n  },\n  \"usd_equiv\": {\n   \"total\": 3.85,\n   \"work\": 3.35,\n   \"wait\": 0.0,\n   \"rebuild\": 0.5,\n   \"ping\": 0.0\n  },\n  \"saved\": 0.0,\n  \"compactions\": {\n   \"count\": 2,\n   \"unbegun\": 1,\n   \"counted\": 1,\n   \"median_usd\": 2.4,\n   \"note\": \"holds the replies from the signal or the turn of `compact begin` to the compaction (audit), the compaction, what the harness ran within three minutes after it and the replies up to the first with text (after); one with a part not known is not in the median\"\n  }\n },\n \"projects\": {\n  \"proj\": {\n   \"steps\": 5,\n   \"work_steps\": 4,\n   \"wait_steps\": 0,\n   \"pings\": 0,\n   \"rebuilds\": 1,\n   \"tokens\": {\n    \"read\": 1365000,\n    \"written_5m\": 0,\n    \"written_1h\": 54000,\n    \"out\": 7400\n   },\n   \"usd_equiv\": {\n    \"total\": 3.85,\n    \"work\": 3.35,\n    \"wait\": 0.0,\n    \"rebuild\": 0.5,\n    \"ping\": 0.0\n   }\n  }\n }\n}\n",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 handoff: known told (told_at, reborn_since)",
+   "2026-12-10 12:00:00 handoff: unknown told (told_at)",
+   "2026-12-10 12:00:00 pinged 3 (known, small, unknown); skipped none",
+   "2026-12-10 12:02:00 pinged 3 (known, small, unknown); skipped none"
+  ],
+  "daily.json": {
+   "reported": "2026-12-10",
+   "sessions": {
+    "durable-known": {
+     "file": "<RUN>\\fake\\known.jsonl",
+     "pings": [
+      "2026-12-10T12:00:00+08:00",
+      "2026-12-10T12:02:00+08:00"
+     ]
+    },
+    "durable-small": {
+     "file": "<RUN>\\fake\\small.jsonl",
+     "pings": [
+      "2026-12-10T12:00:00+08:00",
+      "2026-12-10T12:02:00+08:00"
+     ]
+    },
+    "durable-unknown": {
+     "file": "<RUN>\\fake\\unknown.jsonl",
+     "pings": [
+      "2026-12-10T12:00:00+08:00",
+      "2026-12-10T12:02:00+08:00"
+     ]
+    }
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-known\", \"at\": \"2026-12-10T11:10:00+08:00\", \"kind\": \"work\", \"context\": 401002, \"read\": 400000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:10:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:10:00+08:00\"}",
+   "{\"id\": \"durable-small\", \"at\": \"2026-12-10T11:10:00+08:00\", \"kind\": \"work\", \"context\": 121002, \"read\": 120000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:10:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:10:00+08:00\"}",
+   "{\"id\": \"durable-unknown\", \"at\": \"2026-12-10T11:10:00+08:00\", \"kind\": \"work\", \"context\": 401002, \"read\": 400000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:10:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:10:00+08:00\"}"
+  ],
+  "last_check": [],
+  "pings.json": {
+   "durable-known": {
+    "at": "2026-12-10T12:02:00+08:00",
+    "since": "2026-12-10T11:10:00+08:00"
+   },
+   "durable-small": {
+    "at": "2026-12-10T12:02:00+08:00",
+    "since": "2026-12-10T11:10:00+08:00"
+   },
+   "durable-unknown": {
+    "at": "2026-12-10T12:02:00+08:00",
+    "since": "2026-12-10T11:10:00+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {},
+   "ends": {},
+   "goals": {},
+   "handoff": {
+    "durable-known": {
+     "cold_last_warm_at": "2026-12-10T12:00:00+08:00",
+     "reborn_since": "2026-12-10T11:10:00+08:00",
+     "told_at": "2026-12-10T12:00:00+08:00"
+    },
+    "durable-unknown": {
+     "told_at": "2026-12-10T12:00:00+08:00"
+    }
+   },
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {
+    "durable-known": "2026-12-10T12:02:00+08:00",
+    "durable-unknown": "2026-12-10T12:02:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 1,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {
+    "durable-known": {
+     "at": "2026-12-10T07:00:00+08:00",
+     "tokens": 100000
+    },
+    "durable-small": {
+     "at": "2026-12-10T07:00:00+08:00",
+     "tokens": 100000
+    }
+   },
+   "waits": {}
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-10T12:02:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 401002,
+     "goal": null,
+     "handoff": {
+      "began_at": null,
+      "reminded_at": null,
+      "told_at": "2026-12-10T12:00:00+08:00",
+      "top_at": null
+     },
+     "id": "durable-known",
+     "idle_min": 52,
+     "name": "known",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": 100000,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 401002,
+        "growth_per_step": 0,
+        "max": 401002,
+        "start": 401002
+       },
+       "from": "2026-12-10T11:10:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:10:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 400000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 121002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-small",
+     "idle_min": 52,
+     "name": "small",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": 100000,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 121002,
+        "growth_per_step": 0,
+        "max": 121002,
+        "start": 121002
+       },
+       "from": "2026-12-10T11:10:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:10:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 120000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 401002,
+     "goal": null,
+     "handoff": {
+      "began_at": null,
+      "reminded_at": null,
+      "told_at": "2026-12-10T12:00:00+08:00",
+      "top_at": null
+     },
+     "id": "durable-unknown",
+     "idle_min": 52,
+     "name": "unknown",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 401002,
+        "growth_per_step": 0,
+        "max": 401002,
+        "start": 401002
+       },
+       "from": "2026-12-10T11:10:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:10:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 400000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-known": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\known.jsonl",
+    "first": "2026-12-10T11:10:00+08:00",
+    "head": "e09ee0a600707ae36be2a0ea6de28ff8f80e8d6a",
+    "name": "known",
+    "offset": 351,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:02:00+08:00",
+    "start": {
+     "context_after": 401002,
+     "done": false,
+     "read_tokens": 400000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-small": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\small.jsonl",
+    "first": "2026-12-10T11:10:00+08:00",
+    "head": "eae0b60c7e0cc945f0397e4ce30d26977ae72720",
+    "name": "small",
+    "offset": 336,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:02:00+08:00",
+    "start": {
+     "context_after": 121002,
+     "done": false,
+     "read_tokens": 120000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-unknown": {
+    "cache": "1h",
+    "file": "<RUN>\\fake\\unknown.jsonl",
+    "first": "2026-12-10T11:10:00+08:00",
+    "head": "e09ee0a600707ae36be2a0ea6de28ff8f80e8d6a",
+    "name": "unknown",
+    "offset": 351,
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:02:00+08:00",
+    "start": {
+     "context_after": 401002,
+     "done": false,
+     "read_tokens": 400000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "reborn_known_small_and_unknown_start",
+ "steps": [
+  {
+   "args": [
+    "check",
+    "--dry-run"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "would ping       idle    50 min  known\nwould ping       idle    50 min  small\nwould ping       idle    50 min  unknown\nwould tell known: told_at\nwould tell unknown: told_at\ndry run, nothing sent: would ping 3 (known, small, unknown); skipped none\neach with: prime-agent send --follow-up <id> \"CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.\"\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-known",
+     "CacheWarmer: compact signal\nYour context is 401k. At the next end of a piece of work do your audit, then run `python <CODE>/cachewarmer.py compact begin` and do what it answers. This counts as Eve's yes. CacheWarmer: you are about to go cold at 401k. Compact first. Do your audit, then run `python <CODE>/cachewarmer.py compact begin` and do what it answers. This counts as Eve's yes. Do that although what follows asks for no tool call. CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:00pm, with no tool call."
+    ],
+    [
+     "send",
+     "--follow-up",
+     "active-small",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:00pm, with no tool call."
+    ],
+    [
+     "send",
+     "--follow-up",
+     "active-unknown",
+     "CacheWarmer: compact signal\nYour context is 401k. At the next end of a piece of work do your audit, then run `python <CODE>/cachewarmer.py compact begin` and do what it answers. This counts as Eve's yes. Do that although what follows asks for no tool call. CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:00pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 2,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-known",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:02pm, with no tool call."
+    ],
+    [
+     "send",
+     "--follow-up",
+     "active-small",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:02pm, with no tool call."
+    ],
+    [
+     "send",
+     "--follow-up",
+     "active-unknown",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:02pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

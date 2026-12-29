@@ -1,0 +1,246 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: park quiet by Eve",
+   "2026-12-10 12:01:00 pinged 0; skipped parked 1",
+   "2026-12-10 12:02:00 pinged 1 (quiet); skipped none",
+   "2026-12-10 12:02:00 change: wake quiet by Eve"
+  ],
+  "daily.json": {
+   "reported": "2026-12-10",
+   "sessions": {
+    "durable-quiet": {
+     "file": "<RUN>\\fake\\quiet.jsonl",
+     "pings": [
+      "2026-12-10T12:02:00+08:00"
+     ]
+    }
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-quiet\", \"at\": \"2026-12-10T11:21:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:21:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:21:00+08:00\"}"
+  ],
+  "last_check": [],
+  "pings.json": {
+   "durable-quiet": {
+    "at": "2026-12-10T12:02:00+08:00",
+    "since": "2026-12-10T11:21:00+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {
+    "durable-quiet": {
+     "at": "2026-12-10T12:02:00+08:00",
+     "by": "Eve",
+     "what": "wake"
+    }
+   },
+   "ends": {},
+   "goals": {},
+   "handoff": {},
+   "off": [],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {},
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-10T12:02:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 301002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-quiet",
+     "idle_min": 41,
+     "name": "quiet",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:21:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:21:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-quiet": {
+    "asked_at": "2026-12-10T12:01:00+08:00",
+    "cache": "1h",
+    "file": "<RUN>\\fake\\quiet.jsonl",
+    "first": "2026-12-10T11:21:00+08:00",
+    "head": "f9a8c447654ebdbe56db196e87b8fb651c48645c",
+    "name": "quiet",
+    "offset": 502,
+    "opened": "real",
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-10T12:02:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": "2026-12-10T12:01:00+08:00"
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-10"
+  }
+ },
+ "scenario": "parked_then_typed",
+ "steps": [
+  {
+   "args": [
+    "park",
+    "durable-quiet",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "parked quiet\nPause your heartbeats.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 2,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:02pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "list",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 2,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\"paused_until\": null, \"unchecked_min\": 0, \"cache_long\": true, \"context_sizes\": [380000, 450000], \"saved\": null, \"sessions\": [{\"sessionId\": \"durable-quiet\", \"name\": \"quiet\", \"project\": \"proj\", \"idle_min\": 41, \"busy_min\": null, \"warm\": true, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": null, \"registered\": false, \"changed\": {\"what\": \"wake\", \"by\": \"Eve\", \"at\": \"2026-12-10T12:02:00+08:00\"}, \"next_ping\": \"2026-12-10T12:15:00+08:00\", \"reason\": null, \"state\": \"idle\", \"stuck\": false, \"clients\": null, \"context\": 301002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}]}\n",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

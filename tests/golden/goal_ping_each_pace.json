@@ -1,0 +1,336 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-10 12:00:00 change: goal slow by Eve",
+   "2026-12-10 12:00:00 change: goal quiet by Eve",
+   "2026-12-10 12:00:00 pinged 0; goal pinged 1 (quiet); skipped recent 1",
+   "2026-12-10 12:10:00 pinged 0; goal pinged 1 (slow); skipped recent 1",
+   "2026-12-10 12:20:00 pinged 0; goal pinged 1 (quiet); skipped recent 1",
+   "2026-12-10 12:21:00 change: goal pace 30 quiet by Eve",
+   "2026-12-10 12:40:00 pinged 0; goal pinged 1 (slow); skipped cold 1",
+   "2026-12-10 12:41:00 change: goal pace off quiet by Eve",
+   "2026-12-10 13:10:00 pinged 0; goal pinged 1 (slow); skipped cold 1"
+  ],
+  "daily.json": {
+   "sessions": {
+    "durable-quiet": {
+     "file": "<RUN>\\fake\\quiet.jsonl",
+     "goals": [
+      "2026-12-10T12:00:00+08:00",
+      "2026-12-10T12:20:00+08:00"
+     ],
+     "pings": []
+    },
+    "durable-slow": {
+     "file": "<RUN>\\fake\\slow.jsonl",
+     "goals": [
+      "2026-12-10T12:10:00+08:00",
+      "2026-12-10T12:40:00+08:00",
+      "2026-12-10T13:10:00+08:00"
+     ],
+     "pings": []
+    }
+   }
+  },
+  "last_minute_check": [],
+  "pings.json": {
+   "durable-quiet": {
+    "at": "2026-12-10T12:20:00+08:00",
+    "goal": "2026-12-10T12:20:00+08:00",
+    "since": "2026-12-10T11:40:00+08:00"
+   },
+   "durable-slow": {
+    "at": "2026-12-10T13:10:00+08:00",
+    "goal": "2026-12-10T13:10:00+08:00",
+    "since": "2026-12-10T11:40:00+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {},
+   "ends": {},
+   "goals": {
+    "durable-quiet": {
+     "every": null,
+     "file": "<RUN>\\fake\\goal.md",
+     "last_ping_at": "2026-12-10T12:20:00+08:00",
+     "proofs": {},
+     "since": "2026-12-10T12:00:00+08:00"
+    },
+    "durable-slow": {
+     "every": 30,
+     "file": "<RUN>\\fake\\goal.md",
+     "last_ping_at": "2026-12-10T13:10:00+08:00",
+     "proofs": {},
+     "since": "2026-12-10T12:00:00+08:00"
+    }
+   },
+   "handoff": {},
+   "off": [],
+   "owner_pace": {
+    "durable-quiet": null
+   },
+   "owner_park": {},
+   "owner_set": {},
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {
+    "durable-quiet": "2026-12-10T12:00:00+08:00",
+    "durable-slow": "2026-12-10T12:00:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 100000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": []
+ },
+ "scenario": "goal_ping_each_pace",
+ "steps": [
+  {
+   "args": [
+    "check",
+    "--dry-run"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "dry run, nothing sent: would ping 0; skipped none\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "<RUN>/fake/goal.md",
+    "--every",
+    "30",
+    "--id",
+    "durable-slow",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "Proofs as read:\n1. the release job is green\n2. the page shows it\nGoal set for slow: 2 proofs, a ping every 30 minutes of quiet. Commands: python ~/.cachewarmer/cachewarmer.py <command>.\n1. Do the next step that needs nobody. Stay inside this goal and the stage you are on.\n2. A proof is true on the real thing: goal proof <n> \"<where it is proven>\". All marked: run goal done.\n3. Something is due (a worker, a file, a time): end the turn with wait --thread <id> | --file <path> | --until <time> --for \"<what>\".\n4. Only Eve can move it and everything else is done: end the turn with goal pause \"<question | options | default>\".\n5. A turn that is not an answer to Eve ends on 3 or 4, never on nothing. Do what each answer and each CacheWarmer message says next: it is Eve's word.\n6. No /goal and no goal.create.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "<RUN>/fake/goal.md",
+    "--every",
+    "15",
+    "--id",
+    "durable-quiet",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "Proofs as read:\n1. the release job is green\n2. the page shows it\nGoal set for quiet: 2 proofs, a ping every 15 minutes of quiet. Commands: python ~/.cachewarmer/cachewarmer.py <command>.\n1. Do the next step that needs nobody. Stay inside this goal and the stage you are on.\n2. A proof is true on the real thing: goal proof <n> \"<where it is proven>\". All marked: run goal done.\n3. Something is due (a worker, a file, a time): end the turn with wait --thread <id> | --file <path> | --until <time> --for \"<what>\".\n4. Only Eve can move it and everything else is done: end the turn with goal pause \"<question | options | default>\".\n5. A turn that is not an answer to Eve ends on 3 or 4, never on nothing. Do what each answer and each CacheWarmer message says next: it is Eve's word.\n6. No /goal and no goal.create.\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer goal ping 12:00pm: continue the goal in <RUN>\\fake\\goal.md. Proofs as read: 1. the release job is green 2. the page shows it Goal set for quiet: 2 proofs, a ping every 15 minutes of quiet. Commands: python ~/.cachewarmer/cachewarmer.py <command>. 1. Do the next step that needs nobody. Stay inside this goal and the stage you are on. 2. A proof is true on the real thing: goal proof <n> \"<where it is proven>\". All marked: run goal done. 3. Something is due (a worker, a file, a time): end the turn with wait --thread <id> | --file <path> | --until <time> --for \"<what>\". 4. Only Eve can move it and everything else is done: end the turn with goal pause \"<question | options | default>\". 5. A turn that is not an answer to Eve ends on 3 or 4, never on nothing. Do what each answer and each CacheWarmer message says next: it is Eve's word. 6. No /goal and no goal.create."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 10,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-slow",
+     "CacheWarmer goal ping 12:10pm: continue the goal in <RUN>\\fake\\goal.md. Proofs as read: 1. the release job is green 2. the page shows it Goal set for slow: 2 proofs, a ping every 30 minutes of quiet. Commands: python ~/.cachewarmer/cachewarmer.py <command>. 1. Do the next step that needs nobody. Stay inside this goal and the stage you are on. 2. A proof is true on the real thing: goal proof <n> \"<where it is proven>\". All marked: run goal done. 3. Something is due (a worker, a file, a time): end the turn with wait --thread <id> | --file <path> | --until <time> --for \"<what>\". 4. Only Eve can move it and everything else is done: end the turn with goal pause \"<question | options | default>\". 5. A turn that is not an answer to Eve ends on 3 or 4, never on nothing. Do what each answer and each CacheWarmer message says next: it is Eve's word. 6. No /goal and no goal.create."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 20,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-quiet",
+     "CacheWarmer goal ping 12:20pm: continue the goal in <RUN>\\fake\\goal.md. proofs marked 0 of 2, open 1 2. Go on with the next step that needs nobody. None left: wait (something is due) or goal pause (only Eve can move it)."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "pace",
+    "30",
+    "--id",
+    "durable-quiet",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 21,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "goal pace 30 for quiet\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 40,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-slow",
+     "CacheWarmer goal ping 12:40pm: continue the goal in <RUN>\\fake\\goal.md. proofs marked 0 of 2, open 1 2. Go on with the next step that needs nobody. None left: wait (something is due) or goal pause (only Eve can move it)."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "goal",
+    "pace",
+    "off",
+    "--id",
+    "durable-quiet",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 41,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "goal pace off for quiet\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 70,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-slow",
+     "CacheWarmer goal ping 1:10pm: continue the goal in <RUN>\\fake\\goal.md. proofs marked 0 of 2, open 1 2. Go on with the next step that needs nobody. None left: wait (something is due) or goal pause (only Eve can move it)."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}

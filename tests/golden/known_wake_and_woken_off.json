@@ -1,0 +1,1743 @@
+{
+ "home": {
+  "cachewarmer.log": [
+   "2026-12-09 12:00:00 pinged 0; skipped none",
+   "2026-12-10 12:00:00 change: wait far by session durable-far",
+   "2026-12-10 12:00:00 change: set off off by Eve",
+   "2026-12-10 12:01:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 12:56:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 12:57:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 13:52:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 13:53:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 14:48:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 14:49:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 15:44:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 15:45:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 16:40:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 16:41:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 17:36:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 17:37:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 18:32:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 18:33:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 19:28:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 19:29:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 20:24:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 20:25:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 21:20:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 21:21:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 22:16:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 22:17:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-10 23:12:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-10 23:13:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 00:08:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 00:09:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 00:09:00 daily 2026-12-10: pings 12, their cache cost $3.60; warming saved $0.00",
+   "2026-12-11 01:04:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 01:05:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 02:00:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 02:01:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 02:56:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 02:57:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 03:52:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 03:53:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 04:48:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 04:49:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 05:44:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 05:45:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 06:40:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 06:41:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 07:36:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 07:37:00 pinged 0; skipped far wait 1, off 1, recent 1",
+   "2026-12-11 08:32:00 wait: far woken, it is 8:32am",
+   "2026-12-11 08:32:00 pinged 1 (job); skipped far wait 1, off 1",
+   "2026-12-11 08:33:00 pinged 0; skipped off 1, over limit 1, recent 1",
+   "2026-12-11 09:28:00 pinged 1 (job); skipped off 1, recent 1",
+   "2026-12-11 09:29:00 pinged 0; skipped off 1, recent 1",
+   "2026-12-11 10:24:00 pinged 1 (job); skipped cold 1, off 1",
+   "2026-12-11 10:25:00 pinged 0; skipped cold 1, off 1, recent 1",
+   "2026-12-11 11:20:00 pinged 1 (job); skipped cold 1, off 1",
+   "2026-12-11 11:21:00 pinged 0; skipped cold 1, off 1, recent 1",
+   "2026-12-11 12:16:00 pinged 1 (job); skipped cold 1, off 1",
+   "2026-12-11 12:17:00 pinged 0; skipped cold 1, off 1, recent 1",
+   "2026-12-11 13:12:00 pinged 1 (job); skipped cold 1, off 1",
+   "2026-12-11 13:13:00 pinged 0; skipped cold 1, off 1, recent 1"
+  ],
+  "daily.json": {
+   "reported": "2026-12-11",
+   "sessions": {
+    "durable-job": {
+     "file": "<RUN>\\fake\\job.jsonl",
+     "pings": [
+      "2026-12-10T12:56:00+08:00",
+      "2026-12-10T13:52:00+08:00",
+      "2026-12-10T14:48:00+08:00",
+      "2026-12-10T15:44:00+08:00",
+      "2026-12-10T16:40:00+08:00",
+      "2026-12-10T17:36:00+08:00",
+      "2026-12-10T18:32:00+08:00",
+      "2026-12-10T19:28:00+08:00",
+      "2026-12-10T20:24:00+08:00",
+      "2026-12-10T21:20:00+08:00",
+      "2026-12-10T22:16:00+08:00",
+      "2026-12-10T23:12:00+08:00",
+      "2026-12-11T00:08:00+08:00",
+      "2026-12-11T01:04:00+08:00",
+      "2026-12-11T02:00:00+08:00",
+      "2026-12-11T02:56:00+08:00",
+      "2026-12-11T03:52:00+08:00",
+      "2026-12-11T04:48:00+08:00",
+      "2026-12-11T05:44:00+08:00",
+      "2026-12-11T06:40:00+08:00",
+      "2026-12-11T07:36:00+08:00",
+      "2026-12-11T08:32:00+08:00",
+      "2026-12-11T09:28:00+08:00",
+      "2026-12-11T10:24:00+08:00",
+      "2026-12-11T11:20:00+08:00",
+      "2026-12-11T12:16:00+08:00",
+      "2026-12-11T13:12:00+08:00"
+     ]
+    }
+   }
+  },
+  "daily/2026-12-10.json": {
+   "date": "2026-12-10",
+   "leads": [
+    {
+     "context": {
+      "end": 301002,
+      "growth_per_step": 0,
+      "max": 301002,
+      "start": 301002
+     },
+     "ended": null,
+     "handoff": null,
+     "handoffs": [],
+     "id": "durable-far",
+     "name": "far",
+     "project": "proj",
+     "saved": 0.0,
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:55:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:55:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 300000,
+       "written_1h": 1000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     }
+    },
+    {
+     "cold": [
+      {
+       "at": "2026-12-10T14:11:00+08:00",
+       "usd": 4.0,
+       "why": "off"
+      },
+      {
+       "at": "2026-12-10T16:11:00+08:00",
+       "usd": 3.0,
+       "why": "off"
+      }
+     ],
+     "context": {
+      "end": 300002,
+      "growth_per_step": 0,
+      "max": 301002,
+      "start": 301002
+     },
+     "ended": {
+      "at": "2026-12-10T12:00:00+08:00",
+      "how": "switched off",
+      "last_context": 300002,
+      "replies": 3,
+      "which": null,
+      "word": "none",
+      "word_at": null
+     },
+     "handoff": null,
+     "handoffs": [],
+     "id": "durable-off",
+     "name": "off",
+     "project": "proj",
+     "saved": 0.0,
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T11:55:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T11:55:00+08:00"
+      },
+      {
+       "context": {
+        "end": 300002,
+        "growth_per_step": 0,
+        "max": 300002,
+        "start": 300002
+       },
+       "from": "2026-12-10T14:11:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T14:11:00+08:00"
+      },
+      {
+       "context": {
+        "end": 300002,
+        "growth_per_step": 0,
+        "max": 300002,
+        "start": 300002
+       },
+       "from": "2026-12-10T16:11:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T16:11:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 2,
+      "steps": 3,
+      "tokens": {
+       "out": 300,
+       "read": 300000,
+       "written_1h": 601000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 7.0,
+       "total": 7.5,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     }
+    },
+    {
+     "context": {
+      "end": 300502,
+      "growth_per_step": 0,
+      "max": 301002,
+      "start": 301002
+     },
+     "ended": null,
+     "handoff": null,
+     "handoffs": [],
+     "id": "durable-job",
+     "name": "job",
+     "project": "proj",
+     "saved": 0.0,
+     "stretches": [
+      {
+       "context": {
+        "end": 301002,
+        "growth_per_step": 0,
+        "max": 301002,
+        "start": 301002
+       },
+       "from": "2026-12-10T12:00:00+08:00",
+       "steps": 1,
+       "to": "2026-12-10T12:00:00+08:00"
+      }
+     ],
+     "today": {
+      "pings": 12,
+      "rebuilds": 0,
+      "steps": 13,
+      "tokens": {
+       "out": 1300,
+       "read": 3900000,
+       "written_1h": 7000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 3.6,
+       "rebuild": 0.0,
+       "total": 4.1,
+       "wait": 0.0,
+       "work": 0.5
+      },
+      "wait_steps": 0,
+      "work_steps": 1
+     }
+    }
+   ],
+   "machine": "<HOST>",
+   "projects": {
+    "proj": {
+     "pings": 12,
+     "rebuilds": 2,
+     "steps": 17,
+     "tokens": {
+      "out": 1700,
+      "read": 4500000,
+      "written_1h": 609000,
+      "written_5m": 0
+     },
+     "usd_equiv": {
+      "ping": 3.6,
+      "rebuild": 7.0,
+      "total": 12.1,
+      "wait": 0.0,
+      "work": 1.5
+     },
+     "wait_steps": 0,
+     "work_steps": 3
+    }
+   },
+   "total": {
+    "pings": 12,
+    "rebuilds": 2,
+    "saved": 0.0,
+    "steps": 17,
+    "tokens": {
+     "out": 1700,
+     "read": 4500000,
+     "written_1h": 609000,
+     "written_5m": 0
+    },
+    "usd_equiv": {
+     "ping": 3.6,
+     "rebuild": 7.0,
+     "total": 12.1,
+     "wait": 0.0,
+     "work": 1.5
+    },
+    "wait_steps": 0,
+    "work_steps": 3
+   }
+  },
+  "daily/2026-12-10.steps.jsonl": [
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T12:00:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T12:00:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T12:00:00+08:00\"}",
+   "{\"id\": \"durable-far\", \"at\": \"2026-12-10T11:55:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:55:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:55:00+08:00\", \"unwarmed\": \"far wake\"}",
+   "{\"id\": \"durable-off\", \"at\": \"2026-12-10T11:55:00+08:00\", \"kind\": \"work\", \"context\": 301002, \"read\": 300000, \"written\": 1000, \"out\": 100, \"usd\": 0.5, \"cache\": \"1h\", \"turn\": \"2026-12-10T11:55:00+08:00\", \"read_price\": 1e-06, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T11:55:00+08:00\", \"unwarmed\": \"off\", \"held\": \"off\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T12:56:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T12:56:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T12:56:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T13:52:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T13:52:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T13:52:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T14:48:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T14:48:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T14:48:06+08:00\"}",
+   "{\"id\": \"durable-off\", \"at\": \"2026-12-10T14:11:00+08:00\", \"kind\": \"rebuild\", \"context\": 300002, \"read\": 0, \"written\": 300000, \"out\": 100, \"usd\": 4.0, \"cache\": \"1h\", \"turn\": \"2026-12-10T14:10:00+08:00\", \"read_price\": null, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T14:10:00+08:00\", \"cold\": \"off\", \"woken\": \"off\", \"unwarmed\": \"off\", \"held\": \"off\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T15:44:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T15:44:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T15:44:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T16:40:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T16:40:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T16:40:06+08:00\"}",
+   "{\"id\": \"durable-off\", \"at\": \"2026-12-10T16:11:00+08:00\", \"kind\": \"rebuild\", \"context\": 300002, \"read\": 0, \"written\": 300000, \"out\": 100, \"usd\": 3.0, \"cache\": \"1h\", \"turn\": \"2026-12-10T16:10:00+08:00\", \"read_price\": null, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-10T16:10:00+08:00\", \"cold\": \"off\", \"woken\": \"off\", \"unwarmed\": \"off\", \"held\": \"off\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T17:36:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T17:36:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T17:36:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T18:32:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T18:32:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T18:32:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T19:28:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T19:28:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T19:28:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T20:24:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T20:24:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T20:24:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T21:20:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T21:20:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T21:20:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T22:16:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T22:16:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T22:16:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-10T23:12:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-10T23:12:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-10T23:12:06+08:00\"}"
+  ],
+  "daily/2026-12-11.steps.jsonl": [
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T00:08:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T00:08:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T00:08:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T01:04:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T01:04:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T01:04:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T02:00:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T02:00:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T02:00:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T02:56:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T02:56:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T02:56:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T03:52:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T03:52:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T03:52:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T04:48:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T04:48:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T04:48:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T05:44:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T05:44:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T05:44:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T06:40:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T06:40:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T06:40:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T07:36:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T07:36:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T07:36:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T08:32:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T08:32:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T08:32:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T09:28:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T09:28:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T09:28:06+08:00\"}",
+   "{\"id\": \"durable-far\", \"at\": \"2026-12-11T08:33:06+08:00\", \"kind\": \"rebuild\", \"context\": 300002, \"read\": 0, \"written\": 300000, \"out\": 100, \"usd\": 6.0, \"cache\": \"1h\", \"turn\": \"2026-12-11T08:32:06+08:00\", \"read_price\": null, \"model\": null, \"write_price\": 2e-05, \"opened\": \"real\", \"asked_at\": \"2026-12-11T08:32:06+08:00\", \"cold\": \"far wake\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T10:24:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T10:24:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T10:24:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T11:20:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T11:20:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T11:20:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T12:16:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T12:16:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T12:16:06+08:00\"}",
+   "{\"id\": \"durable-job\", \"at\": \"2026-12-11T13:12:12+08:00\", \"kind\": \"ping\", \"context\": 300502, \"read\": 300000, \"written\": 500, \"out\": 100, \"usd\": 0.3, \"cache\": \"1h\", \"turn\": \"2026-12-11T13:12:06+08:00\", \"by_ping\": true, \"read_price\": 1e-06, \"model\": null, \"write_price\": 4e-05, \"opened\": \"ping\", \"asked_at\": \"2026-12-11T13:12:06+08:00\"}"
+  ],
+  "jobs.json": {
+   "jobs": {
+    "durable-job": [
+     "2026-12-11T18:00:00+08:00"
+    ]
+   },
+   "read_at": "2026-12-11T13:13:00+08:00"
+  },
+  "last_check": [],
+  "last_minute_check": [],
+  "pings.json": {
+   "durable-job": {
+    "at": "2026-12-11T13:12:00+08:00",
+    "every": 56.0,
+    "since": "2026-12-10T12:00:00+08:00"
+   }
+  },
+  "state.json": {
+   "changes": {
+    "durable-off": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "by": "Eve",
+     "what": "set off"
+    }
+   },
+   "ends": {},
+   "goals": {},
+   "handoff": {
+    "durable-off": {
+     "off_due": "2026-12-10T12:00:00+08:00"
+    }
+   },
+   "off": [
+    "durable-off"
+   ],
+   "owner_pace": {},
+   "owner_park": {},
+   "owner_set": {
+    "durable-off": {
+     "at": "2026-12-10T12:00:00+08:00",
+     "on": false
+    }
+   },
+   "parked": {},
+   "parked_why": {},
+   "paused_until": null,
+   "registered": {},
+   "seen": {
+    "durable-off": "2026-12-11T12:16:00+08:00"
+   },
+   "settings": {
+    "context_plan": 380000,
+    "context_reborn": 1000000000,
+    "context_remind": 420000,
+    "context_top": 450000,
+    "goal_text": "CacheWarmer goal ping {time}: continue the goal in {file}.",
+    "handoff_file": "docs/HANDOFF.md",
+    "handoff_how": "how: skill handoff (~/.agents/skills/handoff/SKILL.md)",
+    "handoff_texts": {},
+    "host": "",
+    "host_name": "",
+    "lead_tools": true,
+    "limit_hours": 24,
+    "name": "",
+    "off_idle_min": 15,
+    "owner": "Eve",
+    "park_note": "Pause your heartbeats.",
+    "ping_text": "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed {time}, with no tool call.",
+    "read_again": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md"
+    ],
+    "reborn_times": 1.5,
+    "records": [
+     "AGENTS.md",
+     "docs/HANDOFF.md",
+     "docs/TASKS.md",
+     "TASKS.md",
+     "docs/PLANS.md",
+     "docs/DECISIONS.md"
+    ],
+    "remote": "python .cachewarmer/cachewarmer.py",
+    "signal_idle_min": 5,
+    "usage_command": [],
+    "usage_file": "",
+    "wait_hours": 72,
+    "week_stop": 97
+   },
+   "starts": {},
+   "waits": {}
+  },
+  "state.lock": [],
+  "state/current.json": {
+   "at": "2026-12-11T13:13:00+08:00",
+   "leads": [
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 300502,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-job",
+     "idle_min": 1513,
+     "name": "job",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [],
+     "today": {
+      "pings": 15,
+      "rebuilds": 0,
+      "steps": 15,
+      "tokens": {
+       "out": 1500,
+       "read": 4500000,
+       "written_1h": 7500,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 4.5,
+       "rebuild": 0.0,
+       "total": 4.5,
+       "wait": 0.0,
+       "work": 0.0
+      },
+      "wait_steps": 0,
+      "work_steps": 0
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 300002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-far",
+     "idle_min": 279,
+     "name": "far",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "idle",
+     "stretches": [
+      {
+       "context": {
+        "end": 300002,
+        "growth_per_step": 0,
+        "max": 300002,
+        "start": 300002
+       },
+       "from": "2026-12-11T08:33:06+08:00",
+       "steps": 1,
+       "to": "2026-12-11T08:33:06+08:00"
+      }
+     ],
+     "today": {
+      "pings": 0,
+      "rebuilds": 1,
+      "steps": 1,
+      "tokens": {
+       "out": 100,
+       "read": 0,
+       "written_1h": 300000,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 6.0,
+       "total": 6.0,
+       "wait": 0.0,
+       "work": 0.0
+      },
+      "wait_steps": 0,
+      "work_steps": 0
+     },
+     "wait": null
+    },
+    {
+     "busy_min": null,
+     "cache": "1h",
+     "clients": null,
+     "context_tokens": 300002,
+     "goal": null,
+     "handoff": null,
+     "id": "durable-off",
+     "idle_min": 1262,
+     "name": "off",
+     "project": "proj",
+     "purpose": null,
+     "start_tokens": null,
+     "state": "off",
+     "stretches": [],
+     "today": {
+      "pings": 0,
+      "rebuilds": 0,
+      "steps": 0,
+      "tokens": {
+       "out": 0,
+       "read": 0,
+       "written_1h": 0,
+       "written_5m": 0
+      },
+      "usd_equiv": {
+       "ping": 0.0,
+       "rebuild": 0.0,
+       "total": 0.0,
+       "wait": 0.0,
+       "work": 0.0
+      },
+      "wait_steps": 0,
+      "work_steps": 0
+     },
+     "wait": null
+    }
+   ],
+   "machine": "<HOST>"
+  },
+  "state/offsets.json": {
+   "durable-far": {
+    "asked_at": "2026-12-11T08:32:06+08:00",
+    "cache": "1h",
+    "file": "<RUN>\\fake\\far.jsonl",
+    "first": "2026-12-10T11:55:00+08:00",
+    "head": "11a40ceaa47853e3fb7347c11efc86801f500359",
+    "name": "far",
+    "offset": 910,
+    "opened": "real",
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-11T13:13:00+08:00",
+    "start": {
+     "context_after": 300002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 2,
+     "usd": 6.5,
+     "written_tokens": 301000
+    },
+    "turn": null
+   },
+   "durable-job": {
+    "asked_at": "2026-12-11T13:12:06+08:00",
+    "cache": "1h",
+    "file": "<RUN>\\fake\\job.jsonl",
+    "first": "2026-12-10T12:00:00+08:00",
+    "head": "65ce570dc247ff335a556778b36b4c6876267259",
+    "name": "job",
+    "offset": 19316,
+    "opened": "ping",
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-11T13:13:00+08:00",
+    "start": {
+     "context_after": 301002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 1,
+     "usd": 0.5,
+     "written_tokens": 1000
+    },
+    "turn": null
+   },
+   "durable-off": {
+    "asked_at": "2026-12-10T16:10:00+08:00",
+    "cache": "1h",
+    "file": "<RUN>\\fake\\off.jsonl",
+    "first": "2026-12-10T11:55:00+08:00",
+    "head": "11a40ceaa47853e3fb7347c11efc86801f500359",
+    "name": "off",
+    "offset": 1389,
+    "opened": "real",
+    "pending": null,
+    "project": "proj",
+    "seen": "2026-12-11T13:13:00+08:00",
+    "start": {
+     "context_after": 300002,
+     "done": false,
+     "read_tokens": 300000,
+     "steps": 3,
+     "usd": 7.5,
+     "written_tokens": 601000
+    },
+    "turn": null
+   }
+  },
+  "state/since.json": {
+   "date": "2026-12-09"
+  }
+ },
+ "scenario": "known_wake_and_woken_off",
+ "steps": [
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": -1440,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "wait",
+    "--until",
+    "2026-12-11T08:00:00+08:00",
+    "--for",
+    "the job"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": "durable-far",
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "waiting: far\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "set",
+    "durable-off",
+    "off",
+    "--by",
+    "Eve"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 0,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 56,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:56pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 57,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 112,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 1:52pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 113,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 168,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 2:48pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 169,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 224,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 3:44pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 225,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 280,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 4:40pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 281,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "list",
+    "--json"
+   ],
+   "code": 0,
+   "minute": 282,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "{\"paused_until\": null, \"unchecked_min\": 1, \"cache_long\": true, \"context_sizes\": [380000, 450000], \"saved\": null, \"sessions\": [{\"sessionId\": \"durable-job\", \"name\": \"job\", \"project\": \"proj\", \"idle_min\": 282, \"busy_min\": null, \"warm\": true, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": null, \"registered\": false, \"changed\": null, \"next_ping\": \"2026-12-10T17:36:00+08:00\", \"reason\": null, \"state\": \"idle\", \"stuck\": false, \"clients\": null, \"context\": 300502, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}, {\"sessionId\": \"durable-far\", \"name\": \"far\", \"project\": \"proj\", \"idle_min\": 287, \"busy_min\": null, \"warm\": false, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": null, \"registered\": false, \"changed\": null, \"next_ping\": null, \"reason\": \"far wait\", \"state\": \"parked\", \"stuck\": false, \"clients\": null, \"context\": 301002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": \"far wait\", \"wait\": {\"until\": \"2026-12-11T08:00:00+08:00\", \"file\": null, \"thread\": null, \"for\": \"the job\"}, \"handoff\": null, \"woken_off\": {\"count\": 0, \"usd\": 0}}, {\"sessionId\": \"durable-off\", \"name\": \"off\", \"project\": \"proj\", \"idle_min\": 31, \"busy_min\": null, \"warm\": false, \"cache\": \"1h\", \"cache_from\": \"detected\", \"purpose\": null, \"registered\": false, \"changed\": {\"what\": \"set off\", \"by\": \"Eve\", \"at\": \"2026-12-10T12:00:00+08:00\"}, \"next_ping\": null, \"reason\": \"off\", \"state\": \"off\", \"stuck\": false, \"clients\": null, \"context\": 300002, \"model\": null, \"goal\": null, \"harness_goal\": false, \"parked_why\": null, \"wait\": null, \"handoff\": null, \"woken_off\": {\"count\": 2, \"usd\": 7.0}}]}\n",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 336,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 5:36pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 337,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 392,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 6:32pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 393,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 448,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 7:28pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 449,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 504,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 8:24pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 505,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 560,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 9:20pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 561,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 616,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 10:16pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 617,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 672,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 11:12pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 673,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 728,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:08am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 729,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 784,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 1:04am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 785,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 840,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 2:00am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 841,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 896,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 2:56am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 897,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 952,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 3:52am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 953,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1008,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 4:48am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1009,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1064,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 5:44am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1065,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1120,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 6:40am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1121,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1176,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 7:36am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1177,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1232,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-far",
+     "CacheWarmer: it is 8:32am; continue."
+    ],
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 8:32am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1233,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1288,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 9:28am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1289,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1344,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 10:24am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1345,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1400,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 11:20am, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1401,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1456,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 12:16pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1457,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check",
+    "--short"
+   ],
+   "code": 0,
+   "minute": 1512,
+   "own": null,
+   "sent": [
+    [
+     "send",
+     "--follow-up",
+     "active-job",
+     "CacheWarmer: this message only keeps your prompt cache warm. Reply CacheWarmed 1:12pm, with no tool call."
+    ]
+   ],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  },
+  {
+   "args": [
+    "check"
+   ],
+   "code": 0,
+   "minute": 1513,
+   "own": null,
+   "sent": [],
+   "ssh": [],
+   "stderr": "",
+   "stdout": "",
+   "t3": [],
+   "uv": []
+  }
+ ]
+}
