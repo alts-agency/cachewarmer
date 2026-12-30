@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1]
+
+### Fixed
+
+- A password or key written after "is:", or a few words after its name, is masked in the day's file too.
+
 ## [1.1.0]
 
 ### Added

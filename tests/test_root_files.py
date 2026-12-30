@@ -46,9 +46,11 @@ class RootFiles(unittest.TestCase):
         self.assertEqual(re.findall("^### .*", version, re.MULTILINE), ["### Added"])
         self.assertEqual(len(re.findall("^- ", version, re.MULTILINE)), 3)
 
-    def test_the_changelog_names_what_1_1_0_adds_above_the_first_version(self):
+    def test_the_changelog_names_what_came_above_the_first_version(self):
         newer = read("CHANGELOG.md").split("\n## [1.0.0]\n")[0]
-        self.assertEqual(newer, "# Changelog\n\n## [1.1.0]\n\n### Added\n\n- Costs shows each model a session used, "
+        self.assertEqual(newer, "# Changelog\n\n## [1.1.1]\n\n### Fixed\n\n- A password or key written after \"is:\", "
+                                "or a few words after its name, is masked in the day's file too.\n"
+                                "\n## [1.1.0]\n\n### Added\n\n- Costs shows each model a session used, "
                                 "with what it read from the cache, wrote to it and cost.\n")
 
     def test_their_links_and_the_readmes_to_them_lead_somewhere(self):

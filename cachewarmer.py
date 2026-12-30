@@ -267,6 +267,7 @@ CHECKED_COST = f"{COMPACTION_COST}; where a check for lost facts ran before it, 
 ASKED, ASKED_CHARS = 3, 200              # how many typed messages a compaction's row holds, and how much of each
 ASKED_READ = 20_000                      # characters of a message that are looked at: a pasted file is far longer
 MASK = "***"
+HIDDEN = "\0"                            # one for each letter of a value; no text typed has one: `printable`
 # a key by its known form. No `\b`: a letter of another script may stand right before it
 KEY_FORMS = re.compile(
     r"-----BEGIN [A-Z ]{0,40}PRIVATE KEY.*?(?:-----END [A-Z ]{0,40}PRIVATE KEY-----|$)"
@@ -282,6 +283,7 @@ KEY_NAMES = (r"(?:secrets?|token|credentials?|authorization|(?<![A-Za-z])(?:api|
              r"|(?<=[a-z])(?-i:Key)|(?<=[A-Z])(?-i:KEY))")
 MARKUP = r"""["'`*_~]{0,4}"""
 JOINED = MARKUP + r" (?:is|was|->|=>|\|) "
+KEY_VALUE = r"""(?:"[^"]+"|'[^']+'|`[^`]+`|\S*[^\s,;.)]|\S+)"""
 KEY_NAMED = re.compile(
     rf"((?:{PASS_NAMES}|{KEY_NAMES}){MARKUP} ?[:=\uff1a]{{1,2}}>?[*_]{{0,3}} ?(?:bearer |basic )?"
     r"|--[a-z-]{0,30}(?:key|token|secret|pass|password) "
@@ -289,7 +291,22 @@ KEY_NAMED = re.compile(
     # after a key's name also a file, a task, a time or an address may stand: only letters mixed with digits
     rf"|{KEY_NAMES}{JOINED}(?![A-Z]{{1,4}}-\d|\d{{4}}-\d\d|https?://)(?=\S{{0,60}}\d)(?=\S{{0,60}}[A-Za-z])(?=\S{{6}})"
     r"|(?<![A-Za-z])bearer (?=\S{0,60}\d|\S{16}|(?<=(?-i:Bearer) )(?!auth|token|header|scheme|credential)\S{8}))"
-    r"""(?:"[^"]+"|'[^']+'|`[^`]+`|\S*[^\s,;.)]|\S+)""", re.IGNORECASE)
+    + KEY_VALUE, re.IGNORECASE)
+# what a sentence names is looked at from its sign, as few stand in a text (`_value_named`). After `is:` any value goes;
+# after another sign only one with a digit, and only where a password's name stands up to four words, or a word in brackets,
+# before it, on one line and in one sentence. The dot of a shortened word (`St.`, `J.`, `e.g.`) ends no sentence
+VERB = "(?:is|was|are)"
+COLON = r" ?[:=\uff1a]{1,2}>?[*_]{0,3}"
+SIGN = re.compile(rf"(?:(?P<verb> {VERB}){COLON}|{COLON}| (?:is|was)(?= ))[ \n]?(?:bearer |basic )?", re.IGNORECASE)
+NAME_PARTS = ("pass", "pw", "pswd", "pin", "otp", "secret", "token", "credential", "authorization", "key")    # in every name
+NAME_BEFORE = re.compile(rf"(?:{PASS_NAMES}|{KEY_NAMES})s?{MARKUP}$", re.IGNORECASE)
+SHORTENED = (r"""["'`*_(\[]{0,4}(?:(?:[a-z]\.){0,5}[a-z]|st|mt|ft|dr|mrs?|ms|prof|jr|sr|etc|vs|approx|incl|excl|ext|dept|acct?|tel"""
+             r"|ave|rd|blvd|bldg|apt|inc|ltd|corp|co|bros|gov|univ|intl|misc|temp|vol|nr|nos?(?=\. \d))\.")
+WORD = rf""" (?!(?!{SHORTENED}["'`*_)\]]{{0,4}} )\S{{0,80}}[.!?\u2026]["'`*_)\]]{{0,4}} )[^\s\u3002\uff01\uff1f]{{1,80}}"""
+WORDS_BEFORE = re.compile(rf"{PASS_NAMES}{MARKUP},?(?:(?:{WORD}){{1,4}}|\([^\s()]{{1,60}}\)) ?$", re.IGNORECASE)
+ADDRESS = re.compile(r"\W{0,3}(?:[a-z]{2,9}://|[a-z]:[\\/])", re.IGNORECASE)
+HAS_DIGIT = re.compile(r"""\S{0,60}\d|"[^"\n]{0,60}\d|'[^'\n]{0,60}\d|`[^`\n]{0,60}\d""")
+VALUE = re.compile(KEY_VALUE)
 KEY_IN_ADDRESS = re.compile(r"(://[^\s/:@]{0,60}:)[^\s/@]+(?=@)")       # https://user:password@host
 # where any other key may stand: an address is looked at piece by piece, as its path is made of words
 KEY_RUNS = re.compile(r"https?://\S+|[A-Za-z0-9+/_=-]{16,}")
@@ -412,22 +429,66 @@ def one_line(text):
 
 
 def masked(text):
-    """`text` with each key in it as `MASK`: the known forms, what is named one, and any other run that reads as one."""
-    text = KEY_FORMS.sub(MASK, text)
-    for named in (KEY_IN_ADDRESS, KEY_NAMED):
-        text = named.sub(lambda found: found[1] + MASK, text)
-    return "".join(piece if number % 2 else KEY_RUNS.sub(        # every second piece is a commit's id
+    """The lines of `text` as one, with each key in it as `MASK`: the known forms, what is named one, and any other run
+    that reads as one. What the later rules find is `HIDDEN` until the end, so that each finds its place in `text`."""
+    text = _without(text, [found.span() for found in KEY_FORMS.finditer(text.replace("\n", " "))], lambda key: MASK)
+    text = KEY_IN_ADDRESS.sub(lambda found: found[1] + MASK, text)
+    line = text.replace("\n", " ")
+    values, found = [], KEY_NAMED.search(line)
+    while found:                         # a value may itself be, or end with, the name of the next one
+        values.append((found.end(1), found.end()))
+        found = KEY_NAMED.search(line, max(found.end(1), found.end() - 60))
+    line = _without(line, values)
+    line = "".join(piece if number % 2 else KEY_RUNS.sub(        # every second piece is a commit's id
         lambda run: re.sub(r"[A-Za-z0-9+_=-]{16,}", lambda part: _unless_key(part[0]), run[0]) if "://" in run[0]
-        else _unless_key(run[0]), piece) for number, piece in enumerate(COMMIT_ID.split(text)))
+        else _unless_key(run[0]), piece) for number, piece in enumerate(COMMIT_ID.split(line)))
+    small = text.lower()
+    if any(part in small for part in NAME_PARTS):
+        line = _without(line, [value.span() for sign in SIGN.finditer(text) if (value := _value_named(text, sign))])
+    return re.sub(HIDDEN + "+", MASK, line)
+
+
+def _hidden(key):
+    return HIDDEN * len(key)
+
+
+def _without(line, spans, hide=_hidden):
+    """`line` with these spans of it hidden, in the order of their starts; they may overlap."""
+    pieces, end = [], 0
+    for start, stop in spans:
+        if stop > end:
+            start = max(start, end)
+            pieces += [line[end:start], hide(line[start:stop])]
+            end = stop
+    return "".join([*pieces, line[end:]])
+
+
+def _value_named(text, sign):
+    """The value behind this `sign`, where the words before it name it a password or a key; else None."""
+    start, at = sign.start(), sign.end()
+    if not sign["verb"] or not NAME_BEFORE.search(text, max(0, start - 20), start):
+        if "\n" in sign[0] or not HAS_DIGIT.match(text, at):
+            return None
+        first = last = start
+        for _ in range(5):               # the name and four words
+            first = max(text.rfind(" ", max(0, start - 420), first), 0)
+            last = first if last == start else last
+        # a dot right before ` is` or `:` ends no sentence either: the blank behind it is not shown to the pattern
+        ends = sign[0][0] == " " and (text[start - 1] != "." or sign[0][1].isupper())
+        if not WORDS_BEFORE.search(text, first, start + ends):
+            return None
+        if not sign[0][-1].isspace() and not sign["verb"] and ADDRESS.match(text, last):
+            return None                  # the colon of an address
+    return VALUE.match(text, at)
 
 
 def _unless_key(run):
-    """`run`, or `MASK` where it reads as a key: 20 letters and digits mixed with nothing between them, or letters and
+    """`run`, hidden where it reads as a key: 20 letters and digits mixed with nothing between them, or letters and
     digits (and small and capital letters) that take turns far more often than in words, dates and paths."""
     bare = FULL_ID.sub("", run)          # a session's id is no key
     turns = len(re.findall(r"(?<=[A-Za-z])(?=[0-9])|(?<=[0-9])(?=[A-Za-z])|(?<=[a-z])(?=[A-Z])", bare))
     long = any(re.search("[0-9]", part) and re.search("[A-Za-z]", part) for part in re.findall("[A-Za-z0-9]{20,}", bare))
-    return MASK if long or re.search("[0-9]", bare) and turns >= max(5, len(bare) / 6) else run
+    return _hidden(run) if long or re.search("[0-9]", bare) and turns >= max(5, len(bare) / 6) else run
 
 
 def program_path(quoted=False):
@@ -3238,7 +3299,8 @@ class TypedLog:
                 continue
             if text is None or len(asked) == ASKED:
                 break
-            asked.append(masked(printable(one_line(text)))[:ASKED_CHARS])
+            lines = (printable(one_line(line)) for line in text.splitlines() if line.strip())
+            asked.append(masked("\n".join(lines))[:ASKED_CHARS])
         return asked if self.read else None
 
 

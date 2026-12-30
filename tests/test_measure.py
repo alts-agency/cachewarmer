@@ -974,6 +974,67 @@ class CheckAndAsked(CompactionCase):
                      "the token is 2026-12-23T10:15", "the key is https://x.com/issues/34", "sk-learn", "Bearer authentication"):
             self.assertEqual(cachewarmer.masked(text), text)
 
+    def test_a_password_after_is_and_a_colon_or_some_words_after_its_name_is_masked_too(self):
+        value, words = "Hunter" + "2x9", "correct" + " horse"
+        shown = {f"{before}{given}{after}": f"{before}***{after}" for before, given, after in (
+            ("my password is: ", value, ""), ("the pw is: ", value, ""), ("my api key is: ", "ab12" + "cd34", ""),
+            ("the password was: ", value, ""), ("my PIN is: ", "48" + "21", ""), ("password is = ", value, ""),
+            ("password is: ", f'"{words}"', " ok"), ("password here: ", value, ""), ("Password (new): ", value, ""),
+            ("my password for the shop is ", value, ""), ("the passwords are: ", "abc", " ok"), ("my api keys are: ", "abc", " ok"),
+            ("the password is: ", "wrong", ""), ("Password(new): ", value, ", ok"),
+            ("**Password** (new) = ", value, "."), ("the password for the shop was ", f'"{words} 9"', " ok"),
+            ("password for my new shop is: ", value, ""), ("password for https://x.com:8080/a is ", value, ""),
+            ("password for shop 2: it is ", value, ""), ("the password for St. Gallen is ", value, ""),
+            ("my password for Dr. Smith is: ", value, ""), ("password (Mr. Smith): ", value, ""), ("password no. 2: ", value, ""),
+            ("password for the shop etc. is ", value, ""), ("password for J. R. Smith was ", value, ""),
+            ("password (e.g. shop) is ", value, ""), ("password for the U.S. shop is ", value, ""),
+            ("password for my shop. is ", value, ""), ("password for Acme Corp. = ", value, ""))}
+        shown |= {f"password is:{value} ok": "password *** ok", f"password is:\n{value} ok": "password is: *** ok",
+                  f"password for the shop: db2_password = '{words} 1' ok": "password for the shop: *** = *** ok"}
+        for text, masked in shown.items():
+            with self.subTest(text=text):
+                self.assertEqual(cachewarmer.masked(text), masked)
+        kept = ("the password is wrong", "the pass is done", f"the key is T{'-'}378", "the token is 2026-12-23T10:15", "bypass: 3",
+                "the tests pass now, 12 of 12", "I changed the password. Version is 3", "I changed the password today. Version is 3",
+                "I changed the password today. version is 3", "I lost the password again! Version is 3", "is the password lost? Is 3 ok",
+                "the password (is it new?) Version is 3", "see the password page https://x.com:80/issues/34",
+                "the password test C:/shop/test_3.py")
+        for text in kept:
+            with self.subTest(text=text):
+                self.assertEqual(cachewarmer.masked(text), text)
+        # a value may be the name of the next one, which is masked then too, and a long run is masked whole
+        for text, masked in ((f"the credentials are:\npassword: {value}\nuser: max", "the credentials are: *** *** user: max"),
+                             (f"the secrets are:\nDB_PASS: {value}\nAPI_KEY: ab12" + "cd34", "the secrets are: *** *** API_KEY: ***"),
+                             ("the api keys are:\nSTRIPE_KEY = ab12" + "cd34", "the api keys are: *** = ***"),
+                             (f"the credentials are: password {value}", "the credentials are: *** ***"),
+                             ("my api key is: key: ab12" + "cd34", "my api key is: *** ***"),
+                             (f"the token is: Bearer {value}", "the token is: Bearer ***"),
+                             ("the key is: password is: abc", "the key is: *** is: ***"),
+                             (f"--password is: {value}", "--password *** ***"), (f"PIN {value}={value}", "PIN ***"),
+                             (f"password was:{value},password is: abc", "password *** is: ***")):
+            with self.subTest(text=text):
+                self.assertEqual(cachewarmer.masked(text), masked)
+        # a known key counts as `***` for what stands around it, however long it is
+        known = "sk-" + "a1" * 40
+        for text, masked in ((f"API_KEY={known} {value}", "API_KEY=*** ***"), (f"token:{known} {value}", "token:*** ***"),
+                             (f"password_{known}: {value}", "password_***: ***"), (f"password is {known},{value}", "password is ***"),
+                             (f"password is:{known} {value}", "password is:*** ***")):
+            with self.subTest(text=text):
+                self.assertEqual(cachewarmer.masked(text), masked)
+        for heading in ("credentials:", "my passwords:", "the credentials are:", "secrets =", "token: Bearer", "password for the shop:"):
+            for named in ("password: ", "password:", "password is: ", "password is:", "password is ", "password ", "passwords are: ",
+                          "PIN is: ", "PIN: ", "password (new): ", "password(new): ", "password for the shop is ", "**password**: ",
+                          "password here: ", "DB_PASS=", "api_key: ", "api key is: ", "--token ", '"password": '):
+                for between in ("\n", " "):
+                    with self.subTest(heading=heading, named=named, between=between):
+                        self.assertNotIn(value, cachewarmer.masked(f"{heading}{between}{named}{value}\nthanks"))
+        self.compacted(self.typed(f"hi\r\n\r\nmy password for the shop is {value}\nthanks"), self.typed("fix the password\nversion is 3"),
+                       self.typed(f"password:\n{value}"))
+        self.assertEqual(self.asked(), [["hi my password for the shop is *** thanks", "fix the password version is 3", "password: ***"]])
+        self.compacted(self.typed(f"the credentials are:\npassword: {value}\nuser: max"))
+        (self.home / "daily").joinpath(self.day(1).name).unlink()
+        self.assertEqual(self.asked(), [["the credentials are: *** *** user: max"]])
+
     def test_a_commit_s_id_stays_and_a_key_beside_it_does_not(self):
         commit, site = "a8a5b17d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b", "https://github.com/acme-internal/cachewarmer"
         texts = [f"see {site}/commit/{commit}", f"commit {commit}", f"commits {commit} and {commit}, ok"]
