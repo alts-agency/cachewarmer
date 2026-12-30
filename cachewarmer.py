@@ -2360,7 +2360,22 @@ def note_message(mark, entry, role, text, patterns, goal_words=(), sent=None):
     return not running
 
 
-def measure_line(key, entry, mark, patterns, goal_words=(), whose=OWNER):
+def compacts_on(first):
+    """The model that Prime's setting `auxiliaryModel` (`provider/model`) names for compactions, for the session whose log
+    begins with the line `first`: of its own folder, else of the user; None: neither names one. The settings are only read."""
+    folders = [os.path.expanduser(os.environ.get("PRIME_AGENT_CODING_AGENT_DIR") or "~/.prime/agent")]
+    with contextlib.suppress(AttributeError, TypeError, ValueError):
+        cwd = json.loads(first).get("cwd")
+        if os.path.isabs(cwd):
+            folders.insert(0, Path(cwd, ".prime/agent"))
+    for folder in folders:
+        named = load_kept(Path(folder, "settings.json")).get("auxiliaryModel")
+        if model := named.partition("/")[2].strip() if isinstance(named, str) else "":
+            return model
+    return None
+
+
+def measure_line(key, entry, mark, patterns, goal_words=(), whose=OWNER, auxiliary=None):
     """The step a log line is (one request with its usage), or None. `mark` keeps what the next lines need: which of
     our messages is being answered, when the turn under way opened (`turn`: any message after a reply that called no
     tool or after its worker was started again opens one; `failed`: its last request did, so that a message after it opens
@@ -2370,7 +2385,8 @@ def measure_line(key, entry, mark, patterns, goal_words=(), whose=OWNER):
     first break as `broken`, (why, when), which `note_wakes` takes off. A request that failed and used no cache
     (as `answered_at` has it) is a step like any other, with `failed`: it leaves the model, the breaks and the
     compactions as they were, and `lapses`, `kept_replies` and `note_wakes` pass over it.
-    `whose`: the owner's name, as `asked` has it."""
+    `whose`: the owner's name, as `asked` has it. `auxiliary`: gives what `compacts_on` says of this log, asked only for
+    a compaction; without it, or where it names none, a compaction is on the model of the last request."""
     kind = entry["type"]
     role, text = said(entry)
     if entry.get("customType") in BOOKKEEPING and not is_message(entry, role):
@@ -2393,7 +2409,8 @@ def measure_line(key, entry, mark, patterns, goal_words=(), whose=OWNER):
         return None
     if not aside:
         note_reply(mark, role)
-    usage = (entry.get("data") or entry.get("message") or entry)["usage"]
+    holder = entry.get("data") or entry.get("message") or entry
+    usage = holder["usage"]
     read, written, out = (int(usage.get(part) or 0) for part in ("cacheRead", "cacheWrite", "output"))
     prompt = int(usage.get("input") or 0) + read + written
     if not prompt + out:                 # a request that failed: the message is still to be answered
@@ -2405,7 +2422,8 @@ def measure_line(key, entry, mark, patterns, goal_words=(), whose=OWNER):
     step = {"id": key, "at": at, "kind": "work", "context": None, "read": read, "written": written, "out": out,
             "usd": usd, "cache": written and write_kind(usage) or None, "turn": mark.get("turn") or at}
     if aside:                            # a compaction or refine request: work, and no part of the context
-        return step
+        model = (auxiliary and auxiliary() or mark.get("model")) if kind == "compaction" else holder.get("modelId")
+        return {**step, "model": model if _is_model(model) else None}
     pending, mark["pending"] = mark.get("pending"), mark.get("pending") if role == "failed" else None
     answered_ping = pending == "ping" or pending == "told" and role != "work"         # a signal acted on is work
     if answered_ping:                    # a ping that found the cache gone is a `rebuild` below: the day's line still counts it
@@ -2465,13 +2483,14 @@ def read_log(key, mark, patterns, ours=None, goal_words=(), whose=OWNER):
                     mark.pop(field, None)
                 mark.update(head=head, offset=0)
             handle.seek(mark["offset"])
+            auxiliary = functools.cache(lambda: compacts_on(first))
             for line in handle:
                 if not line.endswith(b"\n"):
                     break                # still being written
                 mark["offset"] += len(line)
                 pending = mark.get("pending")
                 try:
-                    step = measure_line(key, json.loads(line), mark, patterns, goal_words, whose)
+                    step = measure_line(key, json.loads(line), mark, patterns, goal_words, whose, auxiliary)
                 except (ArithmeticError, AttributeError, KeyError, TypeError, ValueError):
                     continue
                 if step:
@@ -2484,7 +2503,8 @@ def read_log(key, mark, patterns, ours=None, goal_words=(), whose=OWNER):
 
 
 def load_kept(name):
-    """One of the measurement's own files; {} when there is none or it does not read."""
+    """One of the measurement's own files, or by its whole path a file of Prime's settings; {} when there is none or it
+    does not read."""
     try:
         saved = json.loads((HOME / name).read_text(encoding="utf-8-sig"))
     except (OSError, ValueError):
@@ -2831,29 +2851,49 @@ def over_known(date, now):
 
 
 def costs_of(date, now, marks, read):
-    """The leads of a day for `costs`, each with what `daily` has of it: `project`, `today` and `saved`; None: the day has
-    no number (yet). From its file, or where it has none from its steps, read by `read` (`load_steps`)."""
+    """The leads of a day for `costs`, each with what `daily` has of it: `project`, `today` and `saved`, and the `steps`
+    that make up its `today`; None: the day has no number (yet). From its file, or where it has none from its steps, read
+    by `read` (`load_steps`)."""
     first = load_kept("state/since.json").get("date")
     if not first or date <= first or date < now.date().isoformat() and not over_known(date, now):
         return None
     if day_file(date).exists():
         data = load_kept(f"daily/{date}.json")
-        return data["leads"] if (data.get("total") or {}).get("saved") is not None else None
+        if (data.get("total") or {}).get("saved") is None:
+            return None
+        own = {}
+        for step in read(date):
+            if not step.get("late"):
+                own.setdefault(step["id"], []).append(step)
+        return [{**lead, "steps": own.get(lead["id"], [])} for lead in data["leads"]]
     saved = saved_on(date, kept_steps(saved_from(date), date, read))
     if saved is None:
         return None
     own = {key: [] for key in saved}
     for step in read(date):
         own.setdefault(step["id"], []).append(step)
-    return [{"project": marks.get(key, {}).get("project", ""), "today": block(mine), "saved": saved.get(key, 0.0)}
-            for key, mine in own.items()]
+    return [{"project": marks.get(key, {}).get("project", ""), "today": block(mine), "saved": saved.get(key, 0.0),
+             "steps": mine} for key, mine in own.items()]
+
+
+def models_of(steps, spent):
+    """What each model read, wrote and cost in the steps of a row of `costs`, the one that cost most first and those that name
+    none last. Steps that do not come to `spent`, what the row was billed, tell nothing: all of it is of no known model."""
+    if not steps and spent or abs(round(sum(step["usd"] for step in steps) - spent, 6)) > 0.01:
+        return [{"model": None, "read": None, "written": None, "spent": spent}]
+    own = {}
+    for step in steps:
+        own.setdefault(step.get("model"), []).append(step)
+    found = [{"model": model, "read": sum(step["read"] for step in mine), "written": sum(step["written"] for step in mine),
+              "spent": round(sum(step["usd"] for step in mine), 6)} for model, mine in own.items()]
+    return sorted(found, key=lambda one: (one["model"] is None, -one["spent"], one["model"] or ""))
 
 
 def costs():
-    """What each folder's sessions were billed and what warming them saved, for each of the last 7 days: a row for each
-    folder of a session registered now, and one with no name for all others. Where none is registered, each folder has its
-    row, and the one with no name is for sessions without a folder. Reads the measurement's files only: no session's log,
-    and it starts no program."""
+    """What each folder's sessions were billed, by model too, and what warming them saved, for each of the last 7 days: a
+    row for each folder of a session registered now, and one with no name for all others. Where none is registered, each
+    folder has its row, and the one with no name is for sessions without a folder. Reads the measurement's files only:
+    no session's log, and it starts no program."""
     state, now, marks = with_leads(load_state()), local_now(), load_kept("state/offsets.json")
     names = {}                           # the folders as written, by how they are compared
     for key in state["registered"]:
@@ -2861,14 +2901,16 @@ def costs():
             names.setdefault(project.casefold(), project)
     read, days = functools.cache(load_steps), []         # one file of steps serves several days
     for ago in range(6, -1, -1):
-        date, rows = (now.date() - timedelta(days=ago)).isoformat(), {}
+        date, own, rows = (now.date() - timedelta(days=ago)).isoformat(), {}, []
         leads = costs_of(date, now, marks, read)
         for lead in leads or ():
             if lead["project"] and not state["registered"]:
                 names.setdefault(lead["project"].casefold(), lead["project"])
-            rows.setdefault(names.get(lead["project"].casefold()), []).append(lead)
-        rows = [{"name": name, "spent": round(sum(lead["today"]["usd_equiv"]["total"] for lead in mine), 6),
-                 "saved": round(sum(lead["saved"] for lead in mine), 2) + 0.0} for name, mine in rows.items()]
+            own.setdefault(names.get(lead["project"].casefold()), []).append(lead)
+        for name, mine in own.items():
+            spent = round(sum(lead["today"]["usd_equiv"]["total"] for lead in mine), 6)
+            rows.append({"name": name, "spent": spent, "saved": round(sum(lead["saved"] for lead in mine), 2) + 0.0,
+                         "models": models_of([step for lead in mine for step in lead["steps"]], spent)})
         days.append({"date": date, "rows": None if leads is None else
                      sorted(rows, key=lambda row: (row["name"] is None, -row["spent"]))})
     return {"machine": state["settings"]["name"] or platform.node(), "at": now.isoformat(), "days": days}

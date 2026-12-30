@@ -258,6 +258,7 @@ READERS = {
         "measure_line": "of a step: the tokens it wrote to the cache",
         "block": "of a step: the tokens it wrote to the cache",
         "part_of": "of a step: the tokens it wrote to the cache",
+        "models_of": "of a step: the tokens it wrote to the cache",
         "handoffs_of": "of a start: the tokens it wrote to the cache"},
     '"modified"': {
         "_session": "sets it, from `cache_used`",
@@ -335,7 +336,7 @@ READERS = {
         "load_pings": "pings.json",
         "load_pending": "pending.json",
         "load_ping_counts": "daily.json",
-        "load_kept": "a file of state/ or daily/",
+        "load_kept": "a file of state/ or daily/, or of Prime's settings",
         "load_steps": "a day's steps",
         "save_steps": "a day's steps",
         "note_steps": "a day's steps",

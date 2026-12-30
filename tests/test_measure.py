@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 import sys
 import time as clock
 import unittest
@@ -1129,6 +1130,59 @@ class Robust(Case):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(cachewarmer.main(["daily", "--json"]), 0)
         self.assertEqual(json.loads(out.getvalue())["leads"][0]["context"]["end"], 301_002)
+
+    def models(self, *lines, user=None, own=None):
+        """The `model` of each line of a compaction or refine request after a check, with these words in the settings of the
+        user and of the session's folder (None: no file)."""
+        for kept in (*(self.home / "daily").glob("*"), self.home / "state/offsets.json"):
+            kept.unlink(missing_ok=True)
+        work, users = self.folder / "work", self.folder / "users"
+        files = {users / "settings.json": user, work / ".prime/agent/settings.json": own}
+        for path, text in files.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.unlink(missing_ok=True) if text is None else path.write_text(text, encoding="utf-8")
+        cwd = ("\\\\?\\" if os.name == "nt" else "") + str(work)
+        self.log_of("quiet", *lines, first=json.dumps({"type": "session", "id": "quiet", "cwd": cwd}))
+        with mock.patch.dict(os.environ, {"PRIME_AGENT_CODING_AGENT_DIR": str(users)}):
+            self.assertEqual(cachewarmer.check(), 0)
+        self.assertEqual({path: path.read_text(encoding="utf-8") if path.exists() else None for path in files}, files)
+        log = self.home / "cachewarmer.log"
+        self.assertNotIn("measurement failed", log.read_text(encoding="utf-8") if log.exists() else "")
+        return [step["model"] for step in self.steps() if step["context"] is None]
+
+    USAGE = {"input": 8, "output": 4101, "cacheRead": 0, "cacheWrite": 53_082, "cost": {"total": 0.4}}
+
+    def test_a_compaction_is_on_the_model_that_primes_settings_name_else_on_the_sessions_own(self):
+        sonnet, haiku = (json.dumps({"auxiliaryModel": f"anthropic/{name}"}) for name in ("claude-sonnet-5-6", "claude-haiku-5-5"))
+        opus = "claude-opus-5-6"
+        lines = self.step("a", model=opus), self.line(None, "compaction", usage=self.USAGE)
+        for user, own, model in (
+                (sonnet, None, "claude-sonnet-5-6"), (sonnet, haiku, "claude-haiku-5-5"), (None, haiku, "claude-haiku-5-5"),
+                (sonnet, '{"compaction": {}}', "claude-sonnet-5-6"), (sonnet, "{half", "claude-sonnet-5-6"),
+                (None, None, opus), ("{half", None, opus), ("[1]", "", opus), ('{"auxiliaryModel": 5}', None, opus),
+                ('{"auxiliaryModel": "sonnet"}', None, opus), ('{"auxiliaryModel": "anthropic/"}', None, opus),
+                ('{"auxiliaryModel": "router/anthropic/x"}', None, "anthropic/x")):
+            with self.subTest(user=user, own=own):
+                self.assertEqual(self.models(*lines, user=user, own=own), [model])
+        self.assertEqual(self.models(lines[1], self.step("a", model=opus)), [None])          # nothing before it: not guessed
+
+    def test_a_refine_request_is_on_the_model_its_line_names_whatever_the_settings_say(self):
+        def refined(**more):
+            return self.line(None, "custom", customType="model_usage", data={"source": "refine_review", "usage": self.USAGE, **more})
+        named = json.dumps({"auxiliaryModel": "anthropic/claude-sonnet-5-6"})
+        self.assertEqual(self.models(self.step("a", model="claude-opus-5-6"), refined(modelId="claude-fable-5-2"), refined(),
+                                     self.line(None, "branch_summary", usage=self.USAGE), user=named), ["claude-fable-5-2", None, None])
+
+    def test_the_settings_are_read_once_for_a_log_and_only_for_a_compaction(self):
+        reply, compaction = self.step("a"), self.line(None, "compaction", usage=self.USAGE)
+        with mock.patch.object(cachewarmer, "compacts_on", return_value="x") as asked:
+            self.models(reply)
+            head = self.folder / "head.jsonl"
+            head.write_text(f"{compaction}\n{reply}\n", encoding="utf-8")
+            self.assertEqual(cachewarmer.start_tokens(head, cachewarmer.patterns_of(cachewarmer.default_state()["settings"])), 301_002)
+            asked.assert_not_called()
+            self.assertEqual(self.models(compaction, reply, self.line(None, "compaction", usage=self.USAGE)), ["x", "x"])
+        asked.assert_called_once()
 
     def test_current_json_holds_no_words_of_a_session(self):
         goal = self.folder / "goal.md"

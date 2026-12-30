@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0]
+
+### Added
+
+- Costs shows each model a session used, with what it read from the cache, wrote to it and cost.
+
 ## [1.0.0]
 
 ### Added

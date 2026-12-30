@@ -72,8 +72,8 @@ class Rows(Case):
         self.check()
         rows = self.adds_up(1)
         self.assertEqual([row["name"] for row in rows], ["zebra", "bedrock", None])
-        self.assertEqual(rows[1], {"name": "bedrock", "spent": 0.64, "saved": 1.32})
-        self.assertEqual(rows[2], {"name": None, "spent": 50.42, "saved": 1.44})
+        self.assertEqual([(row["spent"], row["saved"]) for row in rows[1:]], [(0.64, 1.32), (50.42, 1.44)])
+        self.assertEqual(rows[1]["models"], [{"model": "opus", "read": 1_600_000, "written": 4000, "spent": 0.64}])
 
     def example(self, days_ago=1):
         """The same three folders, one of them in two spellings, and a session without one."""
@@ -153,7 +153,7 @@ class Rows(Case):
         self.log_of("quiet", self.back(start), *self.pings(10, start))
         self.check()
         self.assertTrue(self.day(1).exists())
-        self.assertIn({"name": "proj", "spent": 0, "saved": -0.2}, self.adds_up(1))
+        self.assertIn({"name": "proj", "spent": 0, "saved": -0.2, "models": []}, self.adds_up(1))
 
     def test_a_day_with_a_file_is_that_file_whatever_its_steps_got_late(self):
         self.used("quiet", 2, "bedrock")
@@ -163,6 +163,68 @@ class Rows(Case):
         self.check()
         self.assertTrue(any(step.get("late") for step in self.steps(1)))
         self.assertEqual(self.adds_up(1), before)
+
+
+class Models(Case):
+    """`models` of a row: what each model read, wrote and cost."""
+    MODELS = [{"model": "opus", "read": 200_000, "written": 2000, "spent": 3.0},
+              {"model": "sonnet", "read": 0, "written": 150_000, "spent": 1.0},
+              {"model": "haiku", "read": 100_000, "written": 1000, "spent": 0.5}]
+
+    def two_and_a_compaction(self, days_ago=1, named="anthropic/sonnet", usd=1.0):
+        """A session on two models, compacted once on a third."""
+        users = self.folder / "users"
+        users.mkdir(exist_ok=True)
+        (users / "settings.json").write_text(json.dumps({"auxiliaryModel": named}), encoding="utf-8")
+        start = self.at(0, days_ago)
+        at = [start + timedelta(minutes=5 * number) for number in range(4)]
+        self.log_of("quiet", self.back(at[0], model="haiku", usd=0.5), self.back(at[1], usd=1.0), self.compaction(usd, at=at[2]),
+                    self.back(at[3], usd=2.0), cwd="C:\\work\\bedrock")
+        with mock.patch.dict("os.environ", {"PRIME_AGENT_CODING_AGENT_DIR": str(users)}):
+            self.check()
+
+    def lines(self, change, days_ago=1):
+        """The day's steps file with its lines as `change` leaves them."""
+        lines = self.steps(days_ago)
+        change(lines)
+        self.day(days_ago).with_suffix(".steps.jsonl").write_text("".join(json.dumps(line) + "\n" for line in lines), encoding="utf-8")
+
+    def test_each_model_of_a_day_with_a_file_and_of_today_the_dearest_first(self):
+        with self.clock(noon(0) + timedelta(hours=11)):
+            for ago in (1, 0):
+                self.fresh()
+                self.two_and_a_compaction(ago)
+                self.assertEqual(self.day(ago).exists(), ago == 1)
+                [row] = self.adds_up(ago)
+                self.assertEqual((row["models"], row["spent"]), (self.MODELS, 4.5))
+
+    def test_equal_cost_goes_by_name_and_two_sessions_of_a_folder_are_one_sum(self):
+        self.used("quiet", 0, "bedrock", model="b")
+        self.used("old", 0, "BedRock", model="a")
+        self.used("more", 0, "bedrock", model="b", usd=0.1)
+        self.used("last", 0, "bedrock", model="a")
+        self.check()
+        self.assertEqual([(one["model"], one["read"], one["spent"]) for one in self.rows(1)[0]["models"]],
+                         [("a", 200_000, 0.2), ("b", 200_000, 0.2)])
+
+    def test_lines_that_name_no_model_are_last_also_where_they_cost_most(self):
+        self.two_and_a_compaction(usd=9.0)
+        self.lines(lambda lines: [line.pop("model") for line in lines if line["context"] is None])       # as an older version wrote it
+        [row] = self.adds_up(1)
+        self.assertEqual(row["models"], [self.MODELS[0], self.MODELS[2], {"model": None, "read": 0, "written": 150_000, "spent": 9.0}])
+
+    def test_a_late_line_changes_nothing_and_steps_that_do_not_add_up_tell_no_model(self):
+        self.two_and_a_compaction()
+        [before] = self.rows(1)
+        self.lines(lambda lines: lines.append({**lines[0], "at": self.at(3).isoformat(), "model": "other", "late": True}))
+        self.assertEqual(self.rows(1), [before])
+        unknown = [{**before, "models": [{"model": None, "read": None, "written": None, "spent": 4.5}]}]
+        self.lines(lambda lines: lines[0].update(usd=lines[0]["usd"] + 0.01))
+        self.assertEqual(self.rows(1)[0]["models"][2]["spent"], 0.51)                  # within a cent
+        self.lines(lambda lines: lines[0].update(usd=lines[0]["usd"] + 0.04))
+        self.assertEqual(self.rows(1), unknown)
+        self.day(1).with_suffix(".steps.jsonl").unlink()
+        self.assertEqual(self.rows(1), unknown)
 
 
 class NoWork(Case):
@@ -181,7 +243,7 @@ class NoWork(Case):
         self.late_pings(1)
         with self.clock(noon(0)):
             self.check()
-            self.assertEqual(self.adds_up(0), [{"name": "proj", "spent": 0, "saved": -0.02}])
+            self.assertEqual(self.adds_up(0), [{"name": "proj", "spent": 0, "saved": -0.02, "models": []}])
             self.assertEqual([len(self.rows(day)) for day in (1, 2)], [1, 1])
 
     def test_a_quiet_day_between_two_measured_ones(self):
@@ -270,6 +332,14 @@ class Reading(Case):
         self.assertEqual([day["rows"] for day in days][3:5], [[], []])
         self.assertEqual(sorted(opened), self.days(*range(9)))                 # each once
         self.assertGreaterEqual(min(opened), self.days(11)[0])
+        filed, kept = noon(1).date().isoformat(), cachewarmer.load_steps(noon(1).date().isoformat())
+        self.day(1).write_text(json.dumps({"date": filed, "total": {"saved": 0.0}, "leads": [
+            {"id": test_saved.ME, "project": "proj", "today": cachewarmer.block(kept), "saved": 0.0}]}), encoding="utf-8")
+        with self.counted() as opened:
+            days = cachewarmer.costs()["days"]
+        self.assertEqual([one["read"] for one in days[5]["rows"][0]["models"]], [1])   # a day with its file: its steps too
+        self.assertEqual(sorted(opened), self.days(*range(9)))
+        self.day(1).unlink()
         for hours, back in ((240, 12), (24, 5), (73, 6), (1e9, 89)):
             self.settings(limit_hours=hours)
             with self.counted() as opened:
@@ -308,7 +378,7 @@ class Page(Case):
         rows = [row for day in said["days"] for row in day["rows"] or ()]
         self.assertEqual([row["name"] for row in rows], ["bedrock", None])
         fields = {("the answer", key) for key in said} | {("a day", key) for day in said["days"] for key in day}
-        fields |= {("a row", key) for row in rows for key in row}
+        fields |= {("a row", key) for row in rows for key in row} | {("a model", key) for row in rows for one in row["models"] for key in one}
         self.assertEqual(self.rows_under("`costs --json` has ", r"([a-z ]+) \| `(\w+)`"), sorted(fields))
         self.assertEqual(self.rows_under("`list --json` has "), sorted(json.loads(self.run_cli("list", "--json").stdout)["saved"]))
 

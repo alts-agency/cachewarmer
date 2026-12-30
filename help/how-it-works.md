@@ -160,6 +160,11 @@ All of `saved` is `null` in these cases:
 | a row | `name` | the folder, with all its sessions of that day together. Folders are told apart by their last part, capitals or not | for the sessions without a folder: one row, the last |
 | a row | `spent` | the dollars all its sessions were billed that day: pings, compactions and the harness's own calls too | |
 | a row | `saved` | the dollars warming them saved | |
+| a row | `models` | what each model came to in `spent`, the dearest first and one that is not known last. `[]` where the row has only pings whose cache lapsed that day | |
+| a model | `model` | its id | for the lines without one, and where the day's steps do not add up to `spent`: then this is the only entry |
+| a model | `read` | the tokens it read from the cache | where the day's steps do not add up to `spent` |
+| a model | `written` | the tokens it wrote to it | where the day's steps do not add up to `spent` |
+| a model | `spent` | the dollars it was billed | |
 
 Once a session is [registered](lead-tools.md#register-a-session), only the folders of registered sessions have a row of their own, and all other sessions are in the row with `name` `null`. A registration saved before the setting `lead_tools` was switched off still counts.
 
@@ -343,8 +348,8 @@ One line for each step of the day, and for each compaction or refine request. Ea
 | every line | `usd` | the dollars it was billed | |
 | every line | `cache` | `5m` or `1h`: the cache it wrote to | without a write, and where [no kind is known](#today-context-and-stretches) |
 | every line | `turn` | when its turn opened | |
+| every line | `model` | the model that answered. On a compaction's line, the one Prime is set to compact with | where neither the log nor a setting names one |
 | a reply | `read_price` | the dollars billed for one token read from the cache | where it read none, or the log does not say |
-| a reply | `model` | the model that answered | where the log names none |
 | a reply | `write_price` | the dollars billed for one token written to the 1-hour cache | where it wrote none, wrote to the 5-minute one, or the log does not say |
 | a reply | `opened` | what opened its turn: `real`, `ping` or `ours` | |
 | a reply | `asked_at` | when that message came | |
@@ -358,7 +363,9 @@ One line for each step of the day, and for each compaction or refine request. Ea
 
 - **A compaction or refine line** has the fields of every line, and none that only a reply has. Its `context` is `null`.
 - **A field of `some lines`** is there only where it has something to say.
-- **A reply's line without one of the five fields of a reply** is of an older version.
+- **A reply's line without one of the four fields of a reply** is of an older version.
+- **A compaction's model** is not in the log. It is what Prime's setting `auxiliaryModel` names when the line is read: in `.prime/agent/settings.json` of the session's folder, else in the user's, in `~/.prime/agent` or where `PRIME_AGENT_CODING_AGENT_DIR` says. Where neither names one, it is the model of the session's last reply.
+- **A compaction or refine line of an older version** has no `model`.
 - **A turn** opens with a message after a reply that called no tool, or after the session's worker was started again. On a line outside a turn, `turn` is its own `at`.
 - **`opened`** is `real` for [a message that gives work](#what-counts-as-a-real-message). It is `ping` for a keep-warm ping, also one that carried a signal, and `ours` for words of CacheWarmer's own, such as a size signal.
 - **A ping that found the cache gone** has the kind `rebuild` and `by_ping`.

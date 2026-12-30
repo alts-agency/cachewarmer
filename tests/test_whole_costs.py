@@ -31,6 +31,7 @@ class Whole(test_costs.Case):
     end, press, buttons, settle = (test_window.Screen.end, test_window.Screen.press, test_window.Screen.buttons,
                                    View.settle)
     head, table, total, turn, choose, period = View.head, View.table, View.total, View.turn, View.choose, View.period
+    lines, two_and_a_compaction = View.lines, test_costs.Models.two_and_a_compaction
 
     def setUp(self):
         super().setUp()
@@ -83,9 +84,14 @@ class Whole(test_costs.Case):
 
     def adds(self):
         """The rows as {name: (spent, saved)} in cents; the total row is their sum."""
-        words = [text for text in self.table() if not text.startswith(("Laptop", "Desktop"))]
-        rows = {words[i]: (cents(words[i + 1]), cents(words[i + 2])) for i in range(0, len(words), 3)}
-        self.assertEqual([sum(column) for column in zip(*rows.values())], [cents(text) for text in self.total()[1:]])
+        rows = {}
+        for words in self.lines():
+            if len(words) == 6:                              # a folder's first line: its name, a model, tokens, spent, saved
+                name, saved = words[0], cents(words.pop())
+                rows[name] = 0, saved
+            if len(words) > 1:                               # else a machine
+                rows[name] = rows[name][0] + cents(words[-1]), rows[name][1]
+        self.assertEqual([sum(column) for column in zip(*rows.values())], [cents(text) for text in self.total()[3:]])
         return rows
 
     def test_one_number_everywhere(self):
@@ -94,7 +100,7 @@ class Whole(test_costs.Case):
         self.assertEqual(self.foot(), f"Yesterday: warming saved ${saved:.2f}")
         self.turn()
         self.settle()
-        self.assertEqual((self.head(), self.total()[2]), (f"Warming saved ${saved:.2f}", f"${saved:.2f}"))
+        self.assertEqual((self.head(), self.total()[4]), (f"Warming saved ${saved:.2f}", f"${saved:.2f}"))
         rows = self.adds()
         self.assertEqual(list(rows), ["bedrock", "marketwatch", "others"])
         self.assertEqual(rows["marketwatch"], (30, -20))
@@ -112,14 +118,33 @@ class Whole(test_costs.Case):
         self.assertEqual((self.total()[0], self.head()), ("Total, laptop only", f"Warming saved ${saved:.2f}"))
         self.adds()
 
+    def test_a_session_on_two_models_compacted_on_a_third(self):
+        self.fresh()
+        self.two_and_a_compaction()                          # in place of the log of `quiet`; `two` is of the same folder
+        self.model.refresh()
+        self.settle()
+        saved = f"${self.of_daily():.2f}"
+        self.assertEqual(self.foot(), f"Yesterday: warming saved {saved}")
+        self.turn()
+        self.settle()
+        self.assertEqual((self.head(), self.total()[4]), (f"Warming saved {saved}", saved))
+        lines = self.lines()
+        first = [words[0] for words in lines].index("bedrock")
+        self.assertEqual([len(words) for words in lines[first:first + 4]], [6, 4, 4, 6])
+        self.assertEqual([lines[first][1], *lines[first + 1], *lines[first + 2]],
+                         ["opus", "sonnet", test_costs_view.DASH, tray.tokens_text(150_000), "$1.00", "haiku", "0.1M", "1k", "$0.50"])
+        self.assertEqual([words[1] for words in lines if words[0] == "marketwatch"], ["opus"])
+        self.assertEqual(list(self.adds()), ["bedrock", "marketwatch", "others"])
+        self.assertEqual([len(words) for words in lines], [1, 6, 4, 4, 6, 6, 1])        # one line for each of the others
+
     def test_the_morning_after_with_no_step_yet(self):
         saved = f"${self.of_daily():.2f}"
         self.assertEqual(self.steps(0), [])
         self.turn()
         self.settle()
-        self.assertEqual((self.period(), self.total()[2]), ("Yesterday", saved))
+        self.assertEqual((self.period(), self.total()[4]), ("Yesterday", saved))
         self.choose("Today")
-        self.assertEqual((self.head(), self.table(), self.total()[1]), ("Warming saved $0.00", ["Laptop", "Desktop"], "$0.00"))
+        self.assertEqual((self.head(), self.table(), self.total()[3]), ("Warming saved $0.00", ["Laptop", "Desktop"], "$0.00"))
         self.choose("Last 7 days")
         self.assertEqual((self.head(), self.total()[0]), (f"Warming saved {saved}", "Total"))
         self.adds()

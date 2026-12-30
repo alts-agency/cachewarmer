@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT))
 import scratch   # noqa: E402,F401
 import tray      # noqa: E402
 import test_sheet  # noqa: E402
-from test_costs_view import MINE, told  # noqa: E402
+import test_costs_view  # noqa: E402
+from test_costs_view import GPT, MINE, WIDEST, below, says, told  # noqa: E402
 from test_sheet import OPUS, SONNET, goal, helper, lead  # noqa: E402
 
 OFF = dict(state="off", warm=False, reason="off", next_ping=None)
@@ -151,6 +152,47 @@ class Wider(Fonts):
     def test_the_head_stays_whole_over_a_long_session_name(self):
         self.draw(lead("marketwatch-data-pipeline-nightly-import", goal=goal(15), model=OPUS, context=45_000))
         self.assertEqual(self.fits([self.head()]), ["Goal", "Session", "Model", "Context", "Idle", "Next ping", "Warm"])
+
+    def test_the_costs_stay_whole_and_apart_in_columns_of_one_place(self):
+        view = test_costs_view.View
+        for scale in (1, 1.5):
+            self.drawn(scale)
+            self.laptop.costs, self.desktop.costs = says("laptop", WIDEST), None
+            self.laptop.costs["days"].insert(0, {"date": "2026-11-30", "rows": None})
+            self.laptop.costs["days"].append({"date": "2026-12-02", "rows": []})
+            view.beside(self)
+            self.window.turn()
+            self.settle()
+            for period, name in (("Yesterday", "Total, laptop only"), ("Last 7 days", "Total since 1 Dec, laptop only")):
+                self.window.period.set(period)
+                self.window.set_period()
+                self.window.render()
+                view.apart(self, scale, not self.taller)
+                words = [w.cget("text") for w in below(self.window.top, self.window.list, self.window.foot)]
+                for whole in (GPT, "not named", "343M", "$1,234.56", "-$1,234.56", *tray.COSTS_HEAD.values(), *tray.COSTS_SAID, name):
+                    self.assertIn(whole, words, scale)
+                self.assertEqual(len({str(w["font"]) for w in below(self.window.foot) if w.cget("text") in tray.COSTS_SAID}), 1)
+                at, designed = view.places(self), [self.window.px(x) for x in list(tray.COSTS_AT.values())[1:]]
+                self.assertTrue(all(here <= there for here, there in zip(at, designed)), (scale, at))
+                self.assertEqual(at[-1], designed[-1])
+                self.gaps(at, designed)
+            self.window.turn()
+
+    def gaps(self, at, designed):
+        """Every two words of a line are 5 or more apart, and a column that moved is no further from the words right of it."""
+        strips = {w.master for w in below(self.window.top, self.window.list, self.window.foot) if w.place_info().get("anchor") == "ne"}
+        closest = [self.window.px(600)] * 4                  # right of the model, cache read, cache written, spent
+        for strip in strips:
+            boxes = sorted((w.winfo_rootx(), w.winfo_rootx() + w.winfo_width()) for w in below(strip))
+            boxes = [(start - self.root.winfo_rootx(), end - self.root.winfo_rootx()) for start, end in boxes]
+            for before, after in zip(boxes, boxes[1:]):
+                self.assertGreaterEqual(after[0] - before[1], self.window.px(5), boxes)
+                column = 0 if before[0] == at[0] else at.index(before[1]) if before[1] in at[1:] else None
+                if column is not None:
+                    closest[column] = min(closest[column], after[0] - before[1])
+        for column, gap in enumerate(closest):
+            if at[column] < designed[column]:
+                self.assertLessEqual(gap, self.window.px(8), (column, at))
 
     def head(self):
         """The strip with the columns' names."""

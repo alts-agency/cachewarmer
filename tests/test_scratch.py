@@ -1,9 +1,11 @@
 """Each test process has a home of its own that nothing else ever had: a run that was killed leaves its home behind, and a later
 process with the same pid (a computer reuses them) must not start in what that one left. And what a run in such a home sends:
 no message asks a lead to hand off."""
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -38,6 +40,19 @@ class Home(unittest.TestCase):
     def test_the_home_is_gone_when_the_process_ends(self):
         home, _ = self.probe()
         self.assertFalse(home.exists())
+
+    def test_the_settings_of_prime_that_a_test_reads_are_none_of_the_users(self):
+        others = {key: value for key, value in os.environ.items() if key != "PRIME_AGENT_CODING_AGENT_DIR"}
+        with tempfile.TemporaryDirectory(dir=ROOT / "tmp") as folder:
+            Path(folder, ".prime/agent").mkdir(parents=True)
+            for path in (Path(folder, "settings.json"), Path(folder, ".prime/agent/settings.json")):
+                path.write_text('{"auxiliaryModel": "a/theirs"}', encoding="utf-8")
+            for name, said in (("import scratch, cachewarmer", "None"), ("import cachewarmer", "theirs")):
+                for env in ({"PRIME_AGENT_CODING_AGENT_DIR": folder}, {"HOME": folder, "USERPROFILE": folder}):
+                    probe = f"import sys; sys.path[:0] = ['.', 'tests']; {name}; print(cachewarmer.compacts_on(b'{{}}'))"
+                    done = subprocess.run([sys.executable, "-c", probe], cwd=ROOT, env={**others, **env}, capture_output=True,
+                                          text=True, encoding="utf-8")
+                    self.assertEqual((done.returncode, done.stdout.strip()), (0, said), (env, done.stderr))
 
 
 class Sent(test_cold.Case):

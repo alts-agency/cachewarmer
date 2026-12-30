@@ -109,11 +109,12 @@ class Drawn(unittest.TestCase):
         build_images.turn(self.window)
         rows, foot = self.rows(), self.words(self.window.foot)
         foot = foot[foot.index("Total"):]
-        self.assertEqual((len(rows), {name for name, _, _ in rows}), (5, FOLDERS))
-        for column in (1, 2):
-            self.assertEqual(sum(cents(row[column]) for row in rows), cents(foot[column]))
-        self.assertEqual(said, f"Yesterday: warming saved {foot[2]}")
-        self.assertEqual(self.words(self.window.top)[:2], [f"Warming saved {foot[2]}", f"Yesterday  {tray.CHEVRON}"])
+        named = [row for row in rows if len(row) == 6]       # a folder's first line; one of its other models has 4 words
+        self.assertEqual((len(named), {row[0] for row in named}, {len(row) for row in rows}), (5, FOLDERS, {6, 4}))
+        self.assertEqual(sum(cents(row[4] if len(row) == 6 else row[3]) for row in rows), cents(foot[3]))
+        self.assertEqual(sum(cents(row[5]) for row in named), cents(foot[4]))
+        self.assertEqual(said, f"Yesterday: warming saved {foot[4]}")
+        self.assertEqual(self.words(self.window.top)[:2], [f"Warming saved {foot[4]}", f"Yesterday  {tray.CHEVRON}"])
 
     def test_no_name_is_of_ours(self):
         words = self.words()

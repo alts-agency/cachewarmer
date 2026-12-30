@@ -35,6 +35,7 @@ ROWS_KEPT = timedelta(minutes=10)                # a machine that fails keeps it
 PACE_HEAD = "Goal ping when quiet for"             # the first line of the menu: not a choice
 PACE_CHOICES = [("15 minutes", "15"), ("30 minutes", "30"), (None, None), ("No goal pings (keep the goal)", "off")]
 PERIODS = {"Today": (0,), "Yesterday": (1,), "Last 7 days": range(6, -1, -1)}     # of the costs view: how many days ago
+DASH = "\u2013"                                  # where the costs view has no amount
 MODEL = re.compile(r"claude-([a-z]+)-([0-9]{1,2})-([0-9]{1,2})")    # an id with a short form; a date is no minor
 
 
@@ -87,16 +88,35 @@ def money(usd):
     return f"{'-' if usd < 0 else ''}${abs(usd):,.2f}"
 
 
+def tokens_text(tokens):
+    """Tokens in the costs view: "343M", "0.1M", "61k", "<1k"; a dash for none."""
+    if tokens >= 99_500_000:
+        return f"{round(tokens / 1e6)}M"
+    if tokens >= 99_500:
+        return f"{tokens / 1e6:.1f}M"
+    return f"{round(tokens / 1000)}k" if tokens >= 1000 else "<1k" if tokens else DASH
+
+
 def summed(rows):
-    """The rows of some days as one for each folder, the most spent first, that of all others last. What was spent is
-    rounded to cents only here."""
+    """The rows of some days as one for each folder, the most spent first, that of all others last. Its `lines`: one for each
+    model, the dearest first and what names none (None) last; a row that tells no model has one, with model "". Tokens that
+    are not known count as none. What was spent is rounded to cents only here."""
     folders = {}
     for row in rows:
         folders.setdefault(row["name"] and row["name"].casefold(), []).append(row)
-    found = [{"name": mine[-1]["name"], "spent": sum(row["spent"] for row in mine),
-              "saved": round(sum(row["saved"] for row in mine), 2)} for mine in folders.values()]
-    found.sort(key=lambda row: (row["name"] is None, -row["spent"]))
-    return [{**row, "spent": round(row["spent"], 2)} for row in found]
+    found = []
+    for mine in sorted(folders.values(), key=lambda mine: (mine[0]["name"] is None, -sum(row["spent"] for row in mine))):
+        models = {}
+        for row in mine:
+            for one in row.get("models", ()):            # an older version sends none
+                line = models.setdefault(one["model"], {"model": one["model"], "read": 0, "written": 0, "spent": 0})
+                for key in ("read", "written", "spent"):
+                    line[key] += one[key] or 0
+        lines = list(models.values()) or [{"model": "", "read": 0, "written": 0, "spent": sum(row["spent"] for row in mine)}]
+        lines.sort(key=lambda line: (line["model"] is None, -round(line["spent"], 6), line["model"] or ""))
+        found.append({"name": mine[-1]["name"], "saved": round(sum(row["saved"] for row in mine), 2),
+                      "lines": [{**line, "spent": round(line["spent"], 2)} for line in lines]})
+    return found
 
 
 # ---- the machines ----------------------------------------------------------------------------------------------
@@ -772,13 +792,14 @@ class Model:
         elif not told:
             machines, note = [], "Not measured yet." if answered else "Not reached."
         else:
-            spent, saved = (round(sum(row[key] for machine in machines for row in machine["rows"]), 2)
-                            for key in ("spent", "saved"))
+            rows = [row for machine in machines for row in machine["rows"]]
+            saved = round(sum(row["saved"] for row in rows), 2)
+            line = {key: sum(line[key] for row in rows for line in row["lines"]) for key in ("read", "written", "spent")}
             when = datetime.fromisoformat(first)
             since = f" since {when.day} {when:%b}" if first > dates[0] else ""
             only = f", {told[0]} only" if len(told) < len(self.data) else ""
             title = f"{title} {money(saved)}{since}"
-            total = {"name": f"Total{since}{only}", "spent": spent, "saved": saved}
+            total = {"name": f"Total{since}{only}", "saved": saved, "lines": [{**line, "model": "", "spent": round(line["spent"], 2)}]}
         return {"title": title, "paused": False, "warnings": view["warnings"], "machines": machines, "note": note,
                 "total": total, "period": self.period}
 
@@ -821,11 +842,14 @@ MODEL_X = 244                                    # the column right of the name
 CONTEXT_END, BOX_END = 384, 392                  # where the context's size ends, and the box around it
 IDLE_END, NEXT_END = 452, 530                    # where the time idle and the next ping end
 PLACES = {"names": 0, "model": 0, "context": 0, "idle": 0}      # how far right of the design's each column stands
-SPENT_X, SAVED_X = 470, 584                      # where the amounts of the costs view end
+COSTS_AT = {"name": 16, "model": 204, "read": 344, "written": 430, "spent": 510, "saved": 584}      # the columns of the costs
+COSTS_HEAD = {"name": "Session", "model": "Model", "read": "Cache read", "written": "Cache written", "spent": "Spent",
+              "saved": "Saved"}                  # view: where the first two start and the others end
 BUTTON_SPACE = 12                                # left and right of a button's widest words
 FLAG_WIDTH, FLAG_SPACE = 64, 6                   # the goal's button, and what is left and right of its `15 min`
-COSTS_SAID = ("Saved: the cold start you or an agent did not pay on coming back, less the pings.",
-              "Below zero, the pings cost more than they saved.")
+COSTS_SAID = ("Cache read: tokens the model had seen before, cheap. Cache written: new ones, dear.",
+              "The rest of Spent is what it answered and what was not cached.",
+              "Saved: the cold start you or an agent did not pay on coming back, less the pings.")
 MOON, CHEVRON = chr(0x263E), chr(0x02C5)
 
 
@@ -1237,41 +1261,79 @@ class Window:
         return rows
 
     def costs(self, view):
-        """What each folder spent and what warming it saved, with the head above it, the total and the foot under it."""
+        """What each folder spent, by model, and what warming it saved, with the head above it, the total and the foot under it."""
         strips, rows = len(self.model.data) > 1, tk.Frame(self.canvas, bg=CARD)
+        head = {column: (words, 12, False, MUTED) for column, words in COSTS_HEAD.items()}
+        total = view["total"] and self.amounts(view["total"], view["total"]["lines"][0], 14)
+        drawn = [[[self.amounts(row, line) for line in row["lines"]] for row in machine["rows"]] for machine in view["machines"]]
+        at = self.costs_at([head, *([total] if total else []), *(line for told in drawn for lines in told for line in lines)])
         if view["note"]:                                 # in place of the table
             self.text(self.strip(rows, 42, CARD), view["note"], 16, 10, WIDTH - 32, 22, 13, MUTED)
         else:
-            head = self.strip(self.top, 26, CARD)
-            for words, x, width, anchor in (("Session", 16, 120, "w"), ("Spent", SPENT_X - 100, 100, "e"),
-                                            ("Saved", SAVED_X - 100, 100, "e")):
-                self.text(head, words, x, 3, width, 20, 12, MUTED, anchor=anchor)
+            self.columns(self.strip(self.top, 26, CARD), head, 3, at)
             if not (strips and view["machines"]):        # a strip draws the line under the head itself
                 tk.Frame(self.top, bg=LINE, height=1).pack(fill="x")
-        for machine in view["machines"]:
+        for machine, told in zip(view["machines"], drawn):
             if strips:
                 self.machine(rows, machine["name"], machine["late"])
-            for index, row in enumerate(machine["rows"]):
-                frame = self.strip(rows, 28, CARD)
-                if index:
-                    tk.Frame(frame, bg=ROWLINE).place(x=0, y=0, relwidth=1, height=1)
-                self.amounts(frame, row, 4)
-        self.draw_foot("Sessions", total=view["total"])
+            for index, lines in enumerate(told):
+                for number, line in enumerate(lines):
+                    top = 0 if number else 4             # 4 above a folder's first line and 4 under its last
+                    frame = self.strip(rows, top + 20 + (4 if number == len(lines) - 1 else 0), CARD)
+                    if index and not number:
+                        tk.Frame(frame, bg=ROWLINE).place(x=0, y=0, relwidth=1, height=1)
+                    self.columns(frame, line, top, at)
+        self.draw_foot("Sessions", total=total, at=at)
         return rows
 
-    def amounts(self, frame, row, y, total=False):
-        """A row of the costs, or their total: its name, what it spent, what warming it saved."""
-        others, size = row["name"] is None, 14 if total else 13
-        name, colour = ("others", MUTED) if others else (row["name"], TEXT)
-        self.text(frame, cut(name, self.exact(14, not others), self.px(SPENT_X - 124)), 16, y,
-                  SPENT_X - 120, 20, 14, colour, not others)
-        self.text(frame, money(row["spent"]), SPENT_X - 100, y, 100, 20, size, colour, total, "e")
-        saved = row["saved"]
-        self.text(frame, money(saved) if saved else "\u2013", SAVED_X - 100, y, 100, 20, size,
-                  ACCENT if saved > 0 else WARN if saved < 0 else MUTED, total or bool(saved), "e")
+    def amounts(self, row, line, size=13):
+        """A line of a row of the costs, or of their total (`size` 14), as its columns: (words, size, semibold, colour) of each.
+        The name and what was saved stand on the row's first line only."""
+        total, others, found = size == 14, row["name"] is None, {}
+        first, soft = line is row["lines"][0], MUTED if others else TEXT
+        if first:
+            found["name"] = "others" if others else row["name"], 14, not others, soft
+        if line["model"] != "":
+            words = cut("not named" if line["model"] is None else model_text(line["model"]), self.exact(13), self.px(80))
+            found["model"] = words, 13, False, MUTED if line["model"] is None else soft
+        for column in ("read", "written"):
+            found[column] = tokens_text(line[column]), size, total, TEXT if total else MUTED
+        found["spent"] = money(line["spent"]), size, total, soft
+        if first:
+            saved = row["saved"]
+            found["saved"] = (money(saved) if saved else DASH, size, total or bool(saved),
+                              ACCENT if saved > 0 else WARN if saved < 0 else MUTED)
+        return found
 
-    def draw_foot(self, turn, words="", total=None):
-        """What stands under the list or the costs, outside what scrolls; `turn`: its button, to the other of the two."""
+    def costs_at(self, lines):
+        """Where each column of the costs stands, as COSTS_AT. With another font than Windows' each moves left as far as the
+        words right of it need, on whichever of the lines they are widest."""
+        at = dict(COSTS_AT)
+        if self.designed:
+            return at
+        for column, right in (("spent", "saved"), ("written", "spent"), ("read", "written"), ("model", "read")):
+            for line in lines:
+                if column in line and right in line:
+                    end = at[right] - self.drawn_wide(*line[right]) - 6
+                    at[column] = min(at[column], end - (self.drawn_wide(*line[column]) if column == "model" else 0))
+        return at
+
+    def drawn_wide(self, words, size, semi=False, colour=None):
+        """The width of a label that is as wide as its words."""
+        return self.units(self.exact(size, semi).measure(words))
+
+    def columns(self, frame, line, y, at, room=None):
+        """The words of a line of the costs, each label only as wide as they are: its empty part would cover the one beside it.
+        `room`: for the name, up to 8 before the model where none is given."""
+        for column, (words, size, semi, colour) in line.items():
+            if column == "name":
+                words = cut(words, self.exact(size, semi), self.px(room or at["model"] - 8 - at["name"]))
+            label = self.text(frame, words, at[column], y, 0, 20, size, colour, semi)
+            label.place(width="", anchor="nw" if column in ("name", "model") else "ne")
+
+    def draw_foot(self, turn, words="", total=None, at=None):
+        """What stands under the list or the costs, outside what scrolls; `turn`: its button, to the other of the two; `at`:
+        where the columns of the costs stand."""
         for child in self.foot.winfo_children():
             child.destroy()
         y = 0
@@ -1279,13 +1341,16 @@ class Window:
             frame = tk.Frame(self.foot, bg=BG)
             frame.place(x=0, y=0, relwidth=1, height=self.px(34))
             tk.Frame(frame, bg=TEXT).place(x=0, y=0, relwidth=1, height=1)
-            self.amounts(frame, total, 7, True)
+            room = 264 if self.designed else at["read"] - self.drawn_wide(*total["read"]) - 6 - at["name"]
+            self.columns(frame, total, 7, at, room)
             y = 34
         if turn == "Sessions":
             tk.Frame(self.foot, bg=LINE).place(x=0, y=self.px(y), relwidth=1, height=1)
+            size = 13 if max(self.drawn_wide(line, 13) for line in COSTS_SAID) <= WIDTH - 32 else 12
             for number, line in enumerate(COSTS_SAID):
-                self.text(self.foot, line, 16, y + 7 + 18 * number, WIDTH - 32, 18)
-            y += 50
+                label = self.text(self.foot, line, 16, 0, WIDTH - 32, 18, size)
+                label.place(y=self.px(y + 7) + self.px(18) * number)         # so that no rounding lays one on another
+            y += 67
         tk.Frame(self.foot, bg=LINE).place(x=0, y=self.px(y), relwidth=1, height=1)
         if words:
             self.text(self.foot, words, 16, y + 3, 440, 22, 12, MUTED)

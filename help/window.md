@@ -117,9 +117,9 @@ Under the list, always in sight, one line says [what warming saved](how-it-works
 
 ### The costs view
 
-A click on `Costs` shows what each folder's sessions spent and what warming them saved. `Sessions` at its foot, or Escape, turns the window back. A closed window opens on the list.
+A click on `Costs` shows what each folder's sessions spent, on which model, and what warming them saved. `Sessions` at its foot, or Escape, turns the window back. A closed window opens on the list.
 
-![The Costs view: four folders, what each spent and what warming saved, with the total at the foot](images/costs.png)
+![The Costs view: five folders, what each spent and what warming saved, with the total at the foot](images/costs.png)
 
 The head has the sum: `Warming saved $70.34`. The button right of it has the period:
 
@@ -127,14 +127,20 @@ The head has the sum: `Warming saved $70.34`. The button right of it has the per
 - `Today`, so far;
 - `Last 7 days`, today and the six days before.
 
-The table has the machines in the order of the list, and in each the folder that spent most first.
+The table has the machines in the order of the list, and in each the folder that spent most first. A folder has a line for each model it used in the period, the one that cost most first. Its name and what was saved stand on its first line only.
 
 | In the table | What it means |
 |---|---|
-| `Spent` | all that the folder's sessions were billed in the period, pings and compactions too |
+| `Model` | the model, in short: `Opus 5.6`; one of another provider by its id: `gpt-6.1-sol`. A compaction stands under the model Prime compacts with, which can be another than the session's |
+| `not named` | the last line of a folder: what was measured before the model was kept, or what nothing names a model for |
+| `Cache read` | the tokens that model read from the cache: it had seen them before, and they are cheap. `343M` and `26.9M` are millions, `61k` thousands, `<1k` is fewer than 1,000, a dash is none, or not known |
+| `Cache written` | the tokens it wrote to the cache: new ones, which are dear. Written as `Cache read` |
+| `Spent` | all that the folder's sessions were billed for that model in the period, pings and compactions too. It also holds the answers, and the prompt tokens that were not cached: next to nothing on Claude, but on models of other providers they can be most of it |
 | `Saved` | what warming them saved: green above zero, amber below, where the pings cost more than they saved; a dash is nothing |
 | `others` | the last row: the sessions without a folder. Once a session is [registered](lead-tools.md#register-a-session), only the folders of registered sessions are named, and all other sessions are in `others` |
-| `Total` | the cents shown, added up |
+| `Total` | all lines added up: the tokens, and the cents shown |
+
+Two models under one name can be two sessions, a session that was moved to another model, or a session and its compactions. The list of sessions says which model each one is on now.
 
 Each machine is asked (`costs --json`) at the click and then every minute while this view is open, never otherwise. The head says `Loading…` until each has answered or failed. Choosing another period asks no machine.
 
@@ -142,6 +148,7 @@ Each machine is asked (`costs --json`) at the click and then every minute while 
 
 | In place of amounts, or beside them | When |
 |---|---|
+| a row with no model and dashes for the tokens | with two machines: the other one runs an older version, which tells no models; what it spent and saved is in the sums. Or the folder spent nothing in the period, and only pings are counted in `Saved` |
 | `Desktop, not reached` | with two machines: the second did not answer, or runs an older version without `costs` |
 | `Laptop, could not be read` | with two machines: the one you sit at did not answer |
 | `Desktop, not measured yet` | with two machines: it has no number for the period (yet): for yesterday after midnight, until its first 15-minute check, say |

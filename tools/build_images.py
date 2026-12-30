@@ -25,8 +25,13 @@ SCALE = 2
 NOW = datetime(2026, 12, 16, 15, 20, tzinfo=timezone.utc)       # fixed: the same picture each time
 YESTERDAY = (NOW - timedelta(days=1)).date().isoformat()
 MACHINE = "laptop"                                               # not in the pictures, as there is no second one
-COSTS = [("website", 14.90, 4.72), ("shop", 14.08, 4.32), ("photo-library-for-the-club", 9.75, 2.16), ("newsletter", 6.46, 2.22),
-         ("notes", 3.12, 0.78)]
+OPUS, SONNET = "claude-opus-5-6", "claude-sonnet-5-6"
+# folder, saved, and what each model read, wrote and cost
+COSTS = [("website", 4.72, [(OPUS, 31_400_000, 602_000, 13.21), (SONNET, 0, 226_000, 1.69)]),
+         ("shop", 4.32, [(OPUS, 38_600_000, 583_000, 14.08)]),
+         ("photo-library-for-the-club", 2.16, [(SONNET, 28_300_000, 412_000, 8.31), (OPUS, 3_700_000, 61_000, 1.44)]),
+         ("newsletter", 2.22, [(OPUS, 14_900_000, 236_000, 5.52), (SONNET, 0, 127_000, 0.94)]),
+         ("notes", 0.78, [(OPUS, 10_800_000, 58_000, 3.12)])]
 
 
 class NoPicture(Exception):
@@ -49,7 +54,7 @@ def session(folder, started, idle, context, model="claude-opus-5-6", reason=None
 def listing():
     today = lambda hour, minute: NOW.replace(hour=hour, minute=minute)
     return {"lead_tools": False, "paused_until": None, "unchecked_min": 0, "cache_long": True, "context_sizes": None,
-            "saved": {"date": YESTERDAY, "machine": MACHINE, "usd": round(sum(saved for _, _, saved in COSTS), 2)},
+            "saved": {"date": YESTERDAY, "machine": MACHINE, "usd": round(sum(saved for _, saved, _ in COSTS), 2)},
             "sessions": [
                 session("shop", today(8, 30), 12, 301_400),
                 session("website", today(9, 5), 38, 214_800),
@@ -59,7 +64,8 @@ def listing():
 
 
 def costs():
-    rows = [{"name": name, "spent": spent, "saved": saved} for name, spent, saved in COSTS]
+    rows = [{"name": name, "spent": round(sum(one[3] for one in models), 2), "saved": saved,
+             "models": [dict(zip(("model", "read", "written", "spent"), one)) for one in models]} for name, saved, models in COSTS]
     return {"machine": MACHINE, "at": NOW.isoformat(), "days": [{"date": YESTERDAY, "rows": rows},
                                                                 {"date": NOW.date().isoformat(), "rows": []}]}
 

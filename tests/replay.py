@@ -455,7 +455,7 @@ def play(case, code, run):
             marked = (NOW + timedelta(minutes=then["minute"], seconds=-30)).timestamp()
             os.utime(home / "last_minute_check", (marked, marked))
         env = {key: value for key, value in os.environ.items()
-               if not key.startswith(("CACHEWARMER_", "RLM_", "FAKE_", "PI_", "REPLAY_"))}
+               if not key.startswith(("CACHEWARMER_", "RLM_", "FAKE_", "PI_", "PRIME_", "REPLAY_"))}
         env.update(CACHEWARMER_HOME=str(home), CACHEWARMER_PRIME=str(TESTS / "fake_prime.py"),
                    CACHEWARMER_T3=str(TESTS / "fake_t3.py"), FAKE_DIR=str(fake), REPLAY_SSH=str(TESTS / "fake_ssh.py"),
                    REPLAY_NOW=(NOW + timedelta(minutes=then["minute"])).isoformat(),

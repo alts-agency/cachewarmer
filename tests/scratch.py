@@ -1,4 +1,4 @@
-"""Imported before cachewarmer by every test module: nothing here may reach the real ~/.cachewarmer."""
+"""Imported before cachewarmer by every test module: nothing here may reach the real ~/.cachewarmer or ~/.prime."""
 import atexit
 import json
 import os
@@ -15,6 +15,9 @@ GOAL_FILE = ('Eve, 10 Dec: "ship it"\nComplete only when all of this is true on 
 HOME = Path(tempfile.mkdtemp(dir=ROOT / "tmp", prefix="home-"))      # one for each process and never one a killed run left (a pid is reused)
 os.environ["CACHEWARMER_HOME"] = str(HOME)
 atexit.register(shutil.rmtree, HOME, ignore_errors=True)
+PRIME = Path(tempfile.mkdtemp(dir=ROOT / "tmp", prefix="prime-"))    # the user's folder of Prime's settings: not the real one, and empty
+os.environ["PRIME_AGENT_CODING_AGENT_DIR"] = str(PRIME)
+atexit.register(shutil.rmtree, PRIME, ignore_errors=True)
 os.environ.pop("RLM_SESSION_ID", None)           # the tests may run inside a Prime session
 
 # The tools for leads are off until switched on, and nearly every test is about them: here they are on by default, and
